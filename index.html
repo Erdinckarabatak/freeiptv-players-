@@ -260,9 +260,9 @@
 
 <script>
 const DEFAULT_PROFILES = [
-  { id: 'ben', name: 'Ben', color: 'linear-gradient(135deg,#5B9BFF,#8B74FF)', kids: false, pin: '' },
-  { id: 'esim', name: 'Eşim', color: 'linear-gradient(135deg,#C678DD,#E96D9A)', kids: false, pin: '' },
-  { id: 'cocuklar', name: 'Çocuklar', color: 'linear-gradient(135deg,#3CD08B,#5B9BFF)', kids: true, pin: '1234' }
+  { id: 'user1', name: 'User 1', color: 'linear-gradient(135deg,#5B9BFF,#8B74FF)', kids: false, pin: '' },
+  { id: 'user2', name: 'User 2', color: 'linear-gradient(135deg,#C678DD,#E96D9A)', kids: false, pin: '' },
+  { id: 'kids', name: 'Kids', color: 'linear-gradient(135deg,#3CD08B,#5B9BFF)', kids: true, pin: '1234' }
 ];
 const ADULT_RE = /(18\+|xxx|adult|erotic|porn|sex|yetişkin|yetiskin)/i;
 const KIDS_RE = /(çocuk|cocuk|kids|cartoon|anim|disney|nick|boomerang|minika|trt çocuk|belgesel|docu|nat geo|discovery)/i;
@@ -284,7 +284,7 @@ function applyTheme(id) {
 }
 applyTheme(localStorage.getItem('fp_theme') || 'navy');
 
-let state = { tab: 'live', cat: 'Tümü', search: '', sort: 'default', favFolder: 'Tümü', channels: [], favs: new Set(), watchlist: new Set(), favFolders: { 'Maçlar': [], 'Aile': [], 'Haberler': [] }, hidden: new Set(), progress: {}, xtream: null, accountInfo: null, current: null, prevLive: null, epgNow: '', syncMsg: '', aspectIdx: 0 };
+let state = { tab: 'live', cat: 'Tümü', search: '', sort: 'default', favFolder: 'Tümü', channels: [], playlists: [], activePlaylistName: 'IPTV', favs: new Set(), watchlist: new Set(), favFolders: { 'Maçlar': [], 'Aile': [], 'Haberler': [] }, hidden: new Set(), progress: {}, xtream: null, accountInfo: null, current: null, prevLive: null, epgNow: '', syncMsg: '', aspectIdx: 0, bufferMode: 'balanced', autoReconnect: true, subSize: 'medium' };
 let liveHls = null, vodHls = null, hudTimer = null, liveRetryTimer = null;
 
 function openIdb() {
@@ -327,6 +327,11 @@ async function loadProfileData() {
   try { state.hidden = new Set(JSON.parse(localStorage.getItem(pKey('hidden')) || '[]')); } catch { state.hidden = new Set(); }
   try { state.progress = JSON.parse(localStorage.getItem(pKey('progress')) || '{}'); } catch { state.progress = {}; }
   try { state.xtream = JSON.parse(localStorage.getItem(pKey('xtream')) || 'null'); } catch { state.xtream = null; }
+  try { state.playlists = JSON.parse(localStorage.getItem(pKey('playlists')) || '[]'); } catch { state.playlists = []; }
+  state.activePlaylistName = localStorage.getItem(pKey('activePlaylistName')) || (state.playlists[0]?.name || 'IPTV');
+  state.bufferMode = localStorage.getItem('fp_buffer') || 'balanced';
+  state.autoReconnect = localStorage.getItem('fp_reconnect') !== 'false';
+  state.subSize = localStorage.getItem('fp_subsize') || 'medium';
   try { state.accountInfo = JSON.parse(localStorage.getItem(pKey('accountInfo')) || 'null'); } catch { state.accountInfo = null; }
   state.cat = 'Tümü'; state.search = ''; state.current = null; state.epgNow = '';
 }
@@ -338,6 +343,11 @@ function saveProfileData() {
   try { localStorage.setItem(pKey('hidden'), JSON.stringify([...state.hidden])); } catch {}
   try { localStorage.setItem(pKey('progress'), JSON.stringify(state.progress)); } catch {}
   try { localStorage.setItem(pKey('xtream'), JSON.stringify(state.xtream)); } catch {}
+  try { localStorage.setItem(pKey('playlists'), JSON.stringify(state.playlists)); } catch {}
+  try { localStorage.setItem(pKey('activePlaylistName'), state.activePlaylistName); } catch {}
+  try { localStorage.setItem('fp_buffer', state.bufferMode); } catch {}
+  try { localStorage.setItem('fp_reconnect', String(state.autoReconnect)); } catch {}
+  try { localStorage.setItem('fp_subsize', state.subSize); } catch {}
   try { localStorage.setItem(pKey('accountInfo'), JSON.stringify(state.accountInfo)); } catch {}
   try { localStorage.setItem('fp_profiles', JSON.stringify(profiles)); } catch {}
 }
@@ -464,11 +474,22 @@ function renderWorkspace() {
       <div style="font-size:19px;font-weight:800;color:var(--gold)">Liste Ekle · ${activeProfile.name}</div>
       ${state.syncMsg ? `<div style="font-size:12.5px;color:var(--blue);font-weight:600">${state.syncMsg}</div>` : ''}
       ${qrCard}
-      <div style="font-size:12px;color:var(--muted);font-weight:600">Xtream Codes</div>
+      <div style="font-size:12px;color:var(--muted);font-weight:600">Kayıtlı IPTV Sağlayıcıların (${state.playlists.length})</div>
+      ${state.playlists.length ? `<div style="display:flex;flex-direction:column;gap:6px">${state.playlists.map((pl, i) => `
+        <div class="ch-row ${pl.name===state.activePlaylistName?'active':''}" style="background:var(--card)">
+          <div style="flex:1;min-width:0" onclick="switchSavedProvider(${i})">
+            <div style="font-size:13px;font-weight:700;color:var(--gold)">${pl.name}</div>
+            <div style="font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${pl.type} · ${pl.url}</div>
+          </div>
+          <button class="glass-btn" style="padding:4px 8px;font-size:11px" onclick="switchSavedProvider(${i})">${pl.name===state.activePlaylistName?'✓ Aktif':'Seç'}</button>
+          <button class="glass-btn" style="padding:4px 8px;font-size:11px;color:var(--rose)" onclick="deleteSavedProvider(${i})">✕</button>
+        </div>`).join('')}</div>` : ''}
+      <div style="font-size:12px;color:var(--muted);font-weight:600;margin-top:4px">Yeni Xtream Sağlayıcı Ekle</div>
+      <input id="xName" class="input" placeholder="Sağlayıcı Adı (örn. IPTV 1 - Spor, Avrupa TV)"/>
       <input id="xUrl" class="input" placeholder="http://sunucu.com:8080"/>
       <input id="xUser" class="input" placeholder="Kullanıcı Adı"/>
       <input id="xPass" class="input" type="password" placeholder="Şifre"/>
-      <button class="btn-primary" onclick="loadXtream(document.getElementById('xUrl').value,document.getElementById('xUser').value,document.getElementById('xPass').value)">✓ Xtream Yükle (Canlı + Film + Dizi)</button>
+      <button class="btn-primary" onclick="saveAndLoadXtream(document.getElementById('xName').value,document.getElementById('xUrl').value,document.getElementById('xUser').value,document.getElementById('xPass').value)">✓ Kaydet & Yükle (Canlı + Film + Dizi)</button>
       <div style="font-size:12px;color:var(--muted);font-weight:600;margin-top:6px">M3U Link</div>
       <input id="mUrl" class="input" placeholder="http://.../playlist.m3u"/>
       <button class="glass-btn gold" onclick="loadM3u(document.getElementById('mUrl').value)">✓ M3U Yükle</button>
@@ -488,6 +509,18 @@ function renderWorkspace() {
         <div>Bitiş Tarihi: <b>${expStr}</b></div>
         <div>Bağlantı: <b>${acc.active_cons || 0} / ${acc.max_connections || 1}</b></div>
       </div>` : ''}
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="font-size:12px;color:var(--muted);font-weight:600">Oynatıcı & Buffer (Tampon) Modu</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="glass-btn ${state.bufferMode==='fast'?'gold':''}" onclick="state.bufferMode='fast';saveProfileData();renderWorkspace();">⚡ Hızlı Geçiş (5s)</button>
+          <button class="glass-btn ${state.bufferMode==='balanced'?'gold':''}" onclick="state.bufferMode='balanced';saveProfileData();renderWorkspace();">⚖ Dengeli (12s)</button>
+          <button class="glass-btn ${state.bufferMode==='high'?'gold':''}" onclick="state.bufferMode='high';saveProfileData();renderWorkspace();">🛡 Donma Koruması (30s)</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="glass-btn ${state.autoReconnect?'gold':''}" onclick="state.autoReconnect=!state.autoReconnect;saveProfileData();renderWorkspace();">🔁 Otomatik Yeniden Bağlan: ${state.autoReconnect?'Açık':'Kapalı'}</button>
+        <button class="glass-btn" onclick="const sizes=['small','medium','large'];state.subSize=sizes[(sizes.indexOf(state.subSize)+1)%3];saveProfileData();renderWorkspace();">CC Altyazı Boyutu: ${state.subSize==='small'?'Küçük':state.subSize==='large'?'Büyük':'Orta'}</button>
+      </div>
       <div style="display:flex;flex-direction:column;gap:6px">
         <div style="font-size:12px;color:var(--muted);font-weight:600">Tema Seçimi</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -1126,6 +1159,27 @@ async function loadM3u(url) {
     state.channels = out; state.syncMsg = `✓ ${out.length} içerik yüklendi`;
     saveProfileData(); setTab('live');
   } catch (e) { state.syncMsg = 'Hata: ' + e.message; renderWorkspace(); }
+}
+
+function saveAndLoadXtream(name, url, user, pass) {
+  const cleanName = (name || '').trim() || ('IPTV ' + (state.playlists.length + 1));
+  const entry = { name: cleanName, type: 'XTREAM', url: url.trim(), user: user.trim(), pass: pass.trim() };
+  const idx = state.playlists.findIndex(p => p.name === cleanName || (p.url === entry.url && p.user === entry.user));
+  if (idx >= 0) state.playlists[idx] = entry; else state.playlists.push(entry);
+  state.activePlaylistName = cleanName;
+  saveProfileData();
+  loadXtream(url, user, pass);
+}
+function switchSavedProvider(idx) {
+  const pl = state.playlists[idx]; if (!pl) return;
+  state.activePlaylistName = pl.name;
+  saveProfileData();
+  if (pl.type === 'M3U') loadM3u(pl.url); else loadXtream(pl.url, pl.user, pl.pass);
+}
+function deleteSavedProvider(idx) {
+  state.playlists.splice(idx, 1);
+  saveProfileData();
+  renderWorkspace();
 }
 
 async function loadXtream(base, user, pass) {
