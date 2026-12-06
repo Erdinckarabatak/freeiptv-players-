@@ -249,7 +249,7 @@
     </div>
     <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
       <button class="nf-btn" id="nav_search" onclick="setTab('search')" title="Global Arama">🔍 Ara</button>
-      <button class="nf-btn" id="btnGlobalMute" onclick="toggleGlobalMute()" title="Genel Sesi Aç / Kapat">🔊</button>
+      <button class="nf-btn" id="btnGlobalMute" onclick="toggleGlobalMute()" title="Genel Sesi Aç / Kapat" style="background:rgba(56,189,248,.16);border-color:rgba(56,189,248,.55);color:#7DD3FC">🔊 Ses</button>
       <button class="nf-btn" id="nav_add" onclick="setTab('add')" title="IPTV Sağlayıcı Ekle">＋ Ekle</button>
       <button class="nf-btn" onclick="openProfileScreen()" title="Profil Değiştir">👤 <span id="profBadge">Profil</span></button>
       <button class="nf-btn" id="nav_settings" onclick="setTab('settings')" title="Ayarlar">⚙</button>
@@ -280,6 +280,7 @@
       <button class="glass-btn" onclick="openVodSub()">CC Altyazı</button>
       <button class="glass-btn" onclick="openExternalPlayer()">▶ VLC/IINA</button>
       <button class="glass-btn gold" onclick="castOrShare('vodVideo')">📺 TV'ye Aktar</button>
+      <button class="glass-btn" id="prevEpBtn" style="display:none" onclick="playPrevEpisode()">◀ Önceki Bölüm</button>
       <button class="glass-btn gold" id="nextEpBtn" style="display:none" onclick="playNextEpisode()">Sonraki Bölüm ▶</button>
       <div style="flex:1"></div>
       <div class="q-menu" id="vodQualityMenu">
@@ -329,8 +330,10 @@ function toggleGlobalMute() {
   const vv = document.getElementById('vodVideo'); if (vv) vv.muted = state.muted;
   const btn = document.getElementById('btnGlobalMute');
   if (btn) {
-    btn.textContent = state.muted ? '🔇' : '🔊';
-    btn.style.color = state.muted ? 'var(--rose)' : '';
+    btn.textContent = state.muted ? '🔇 Sessiz' : '🔊 Ses';
+    btn.style.background = state.muted ? 'rgba(233,109,154,.22)' : 'rgba(56,189,248,.16)';
+    btn.style.borderColor = state.muted ? 'rgba(233,109,154,.75)' : 'rgba(56,189,248,.55)';
+    btn.style.color = state.muted ? '#F9A8D4' : '#7DD3FC';
   }
 }
 let liveHls = null, vodHls = null, hudTimer = null, liveRetryTimer = null;
@@ -958,6 +961,13 @@ async function openCatchUp() {
   }
 }
 
+function playPrevEpisode() {
+  if (!window._curEps || window._curEpIdx == null || window._curEpIdx <= 0) return;
+  const prev = window._curEps[window._curEpIdx - 1];
+  if (!prev) return;
+  window._curEpIdx -= 1;
+  openVodUrl(prev.title, prev.url, window._curEps, window._curEpIdx);
+}
 function playNextEpisode() {
   if (!window._curEps || window._curEpIdx == null) return;
   const next = window._curEps[window._curEpIdx + 1];
@@ -1133,6 +1143,8 @@ function openVodUrl(title, url, epList = null, epIdx = null, forceStartSec = nul
     return;
   }
   window._curEps = epList; window._curEpIdx = epIdx;
+  const pb = document.getElementById('prevEpBtn');
+  if (pb) pb.style.display = (epList && epIdx != null && epIdx > 0) ? 'inline-block' : 'none';
   const nb = document.getElementById('nextEpBtn');
   if (nb) nb.style.display = (epList && epIdx != null && epIdx + 1 < epList.length) ? 'inline-block' : 'none';
   document.getElementById('vodTitle').textContent = title;
