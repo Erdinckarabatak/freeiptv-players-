@@ -877,9 +877,10 @@ async function fetchLiveEpg(sid) {
 
 function attachStream(videoEl, url, isLive, retryCount = 0) {
   if (!videoEl || !url) return;
+  if (isLive && liveHls) { try { liveHls.destroy(); } catch {} liveHls = null; }
+  if (!isLive && vodHls) { try { vodHls.destroy(); } catch {} vodHls = null; }
+  try { videoEl.pause(); videoEl.removeAttribute('src'); videoEl.load(); } catch {}
   videoEl.muted = !!state.muted;
-  if (isLive && liveHls) { liveHls.destroy(); liveHls = null; }
-  if (!isLive && vodHls) { vodHls.destroy(); vodHls = null; }
   if (Hls.isSupported() && (url.includes('.m3u8') || isLive)) {
     const h = new Hls({ lowLatencyMode: true, maxBufferLength: isLive ? 10 : 30, backBufferLength: 10 });
     h.loadSource(url); h.attachMedia(videoEl);
