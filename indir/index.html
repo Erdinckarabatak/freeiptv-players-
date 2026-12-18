@@ -132,17 +132,17 @@
       <img src="../icon.svg" width="84" height="84" alt="">
       <div>
         <h1>Free IPTV Player</h1>
-        <p class="version">Android · <span id="version">v80.0</span></p>
+        <p class="version">Ücretsiz · Android · <span id="version">v81.0</span></p>
       </div>
     </header>
     <p class="intro">Kendi IPTV listenle canlı TV, film ve dizi izle. Uygulamaya kanal veya abonelik dahil değildir.</p>
     <nav class="downloads" aria-label="Cihazına uygun APK’yı indir">
-      <a class="download mobile" id="phone" href="https://github.com/Erdinckarabatak/freeiptv-players-/releases/download/v80/FreeIPTV-Telefon-v80.apk">
+      <a class="download mobile" id="phone" href="https://github.com/Erdinckarabatak/freeiptv-players-/releases/download/v81/FreeIPTV-Telefon-v81.apk">
         <span class="device" aria-hidden="true"><i></i></span>
         <span>Android telefon ve tablet<small>APK’yı indir</small></span>
         <span class="arrow" aria-hidden="true"></span>
       </a>
-      <a class="download tv" id="tv" href="https://github.com/Erdinckarabatak/freeiptv-players-/releases/download/v80/FreeIPTV-TV-v80.apk">
+      <a class="download tv" id="tv" href="https://github.com/Erdinckarabatak/freeiptv-players-/releases/download/v81/FreeIPTV-TV-v81.apk">
         <span class="device" aria-hidden="true"><i></i></span>
         <span>Android TV ve TV Box<small>APK’yı indir</small></span>
         <span class="arrow" aria-hidden="true"></span>
@@ -168,6 +168,14 @@
     <section>
       <h2>Son güncellemelerde neler değişti?</h2>
       <div class="features">
+        <article>
+          <h3>Ayarlar artık daha kolay</h3>
+          <p><strong>Oynatma</strong>, <strong>Altyazı</strong> ve <strong>Sistem</strong> kısayollarıyla aradığın ayara git. Açma ve kapama anahtarlarını kumandada <strong>OK</strong> ile değiştirebilirsin.</p>
+        </article>
+        <article>
+          <h3>Görüntü ve oynatma</h3>
+          <p>Görüntü oranını, video çözücüyü ve altyazı görünümünü listeden seç. Kanal listesi açılırken tekrarlanan işlemler azaltıldı.</p>
+        </article>
         <article>
           <h3>Ses ve altyazı dilleri</h3>
           <p><strong>Ses</strong> ve <strong>CC Altyazı</strong> düğmelerinde yayınla gelen seçeneklerin sayısını görebilirsin. Listeyi aşağı kaydırıp dilini seç. Seçili dilin yanında ✓ görünür.</p>
@@ -206,7 +214,7 @@
         </article>
         <article>
           <h3>Güncelleme bildirimi</h3>
-          <p>Uygulama açılışta günde bir kez yeni sürüm kontrolü yapar. İstediğin zaman Ayarlar’dan elle de kontrol edebilirsin.</p>
+          <p>Uygulama çalışırken altı saatte bir GitHub’ı kontrol eder. <strong>Ayarlar → Sistem</strong> bölümünden kotasız bağlantıda <strong>Otomatik indir</strong> seçeneğini açabilir veya <strong>Kontrol</strong> ile elle bakabilirsin. Kurulumu Android’de sen onaylarsın.</p>
         </article>
       </div>
     </section>
@@ -222,7 +230,7 @@
       if (!response.ok) return;
       const release = await response.json();
       const tag = release.tag_name;
-      if (release.draft || release.prerelease || !/^v[0-9]+$/.test(tag) || Number(tag.slice(1)) <= 80) return;
+      if (release.draft || release.prerelease || !/^v[0-9]+$/.test(tag) || Number(tag.slice(1)) <= 81) return;
       const base = 'https://github.com/' + repository + '/releases/download/' + tag + '/';
       const download = label => release.assets.find(asset =>
         asset.name === 'FreeIPTV-' + label + '-' + tag + '.apk' &&
