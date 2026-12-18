@@ -10,10 +10,9 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <meta name="referrer" content="no-referrer">
   <title>FreeIPTV Players</title>
-  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js"></script>
+  <script src="./hls.min.js"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     :root {
@@ -216,46 +215,25 @@
       .ott-channels { width: 190px; }
     }
   </style>
+  <link rel="stylesheet" href="menu.css">
+  <script src="qrcode.js"></script>
+  <script src="menu.js"></script>
 </head>
 <body>
 
 <!-- 1. Multi-User Profile Screen -->
 <div class="profiles-screen" id="profileScreen">
-  <div class="brand-head">
-    <div class="brand-logo">▶</div>
-    <div class="brand-title">FreeIPTV Players</div>
-  </div>
+  <div class="brand4">✦ FreeIPTV</div>
+  <div class="bar4"><a class="pill4 action4" href="./qr.html">QR ile giriş</a><button class="pill4" onclick="guest4()">Misafir olarak devam et</button></div>
   <h2 style="font-weight:600;color:var(--muted);font-size:17px" id="whoTitle">Kim izliyor?</h2>
   <div class="profile-grid" id="profileGrid"></div>
 </div>
 
 <!-- 2. Main App Shell (Netflix Top Glass Header + Hybrid Workspace) -->
 <div class="shell">
-  <header class="nf-topbar">
-    <div style="display:flex;align-items:center;gap:14px;min-width:0">
-      <div style="display:flex;align-items:center;gap:9px;cursor:pointer;flex-shrink:0" onclick="setTab('home')">
-        <div class="brand-logo" style="width:32px;height:32px;font-size:13px">▶</div>
-        <span style="font-size:15px;font-weight:800;color:var(--gold)">FreeIPTV Players</span>
-      </div>
-      <nav class="nf-nav">
-        <button class="nf-btn active" id="nav_home" onclick="setTab('home')">🏠 Ana Sayfa</button>
-        <button class="nf-btn" id="nav_live" onclick="setTab('live')">📺 Canlı TV</button>
-        <button class="nf-btn" id="nav_sports" onclick="setTab('sports')">⚽ Spor</button>
-        <button class="nf-btn" id="nav_movies" onclick="setTab('movies')">🎬 Filmler</button>
-        <button class="nf-btn" id="nav_series" onclick="setTab('series')">🎞 Diziler</button>
-        <button class="nf-btn" id="nav_watchlist" onclick="setTab('watchlist')">🔖 Liste</button>
-        <button class="nf-btn" id="nav_fav" onclick="setTab('fav')">★ Favori</button>
-      </nav>
-    </div>
-    <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
-      <button class="nf-btn" id="nav_search" onclick="setTab('search')" title="Global Arama">🔍 Ara</button>
-      <button class="nf-btn" id="btnGlobalMute" onclick="toggleGlobalMute()" title="Genel Sesi Aç / Kapat" style="background:rgba(56,189,248,.16);border-color:rgba(56,189,248,.55);color:#7DD3FC">🔊 Ses</button>
-      <button class="nf-btn" id="nav_add" onclick="setTab('add')" title="IPTV Sağlayıcı Ekle">＋ Ekle</button>
-      <button class="nf-btn" onclick="openProfileScreen()" title="Profil Değiştir">👤 <span id="profBadge">Profil</span></button>
-      <button class="nf-btn" id="nav_settings" onclick="setTab('settings')" title="Ayarlar">⚙</button>
-    </div>
-  </header>
+  <header class="nf-topbar"></header>
   <div class="workspace" id="workspace"></div>
+  <footer class="footer4">✦ FreeIPTV Players  ·  Yüklü Sürüm <b>Web 4</b></footer>
 </div>
 
 <!-- 3. Fullscreen VOD Player (Movies & Series) -->
@@ -294,6 +272,7 @@
 
 <script>
 const DEFAULT_PROFILES = [
+  {id:'guest',name:'Misafir',color:'linear-gradient(135deg,#5b9bff,#8b74ff)',kids:false,pin:''},
   { id: 'kids', name: 'Kids', color: 'linear-gradient(135deg,#3CD08B,#5B9BFF)', kids: true, pin: '1234' }
 ];
 const ADULT_RE = /(18\+|xxx|adult|erotic|porn|sex|yetişkin|yetiskin)/i;
@@ -328,9 +307,10 @@ function toggleGlobalMute() {
   state.muted = !state.muted;
   const lv = document.getElementById('liveVideo'); if (lv) lv.muted = state.muted;
   const vv = document.getElementById('vodVideo'); if (vv) vv.muted = state.muted;
+  Menu4.mute(state.muted);
   const btn = document.getElementById('btnGlobalMute');
   if (btn) {
-    btn.textContent = state.muted ? '🔇 Sessiz' : '🔊 Ses';
+
     btn.style.background = state.muted ? 'rgba(233,109,154,.22)' : 'rgba(56,189,248,.16)';
     btn.style.borderColor = state.muted ? 'rgba(233,109,154,.75)' : 'rgba(56,189,248,.55)';
     btn.style.color = state.muted ? '#F9A8D4' : '#7DD3FC';
@@ -419,7 +399,7 @@ function renderProfiles() {
 
 function openProfileScreen() {
   if (activeProfile && activeProfile.kids && activeProfile.pin) {
-    const entered = prompt('Çocuk profilinden çıkmak için Ebeveyn PIN kodunu girin (Varsayılan: ' + activeProfile.pin + '):');
+    const entered = prompt('Çocuk profilinden çıkmak için Ebeveyn PIN kodunu girin');
     if (entered !== activeProfile.pin) return;
   }
   renderProfiles();
@@ -431,7 +411,7 @@ async function selectProfile(id) {
   document.getElementById('profBadge').textContent = activeProfile.name.slice(0, 6);
   await loadProfileData();
   document.getElementById('profileScreen').classList.add('hidden');
-  setTab(state.channels.length ? 'home' : 'add');
+  setTab('home');
   if (state.xtream && state.channels.length) showUpdatePromptBanner();
 }
 
@@ -469,7 +449,7 @@ function openAddProfileModal() {
       <label style="font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:8px">
         <input id="npKids" type="checkbox"/> Çocuk Profili (Sadece güvenli çocuk & belgesel kanalları)
       </label>
-      <input id="npPin" class="input" placeholder="Ebeveyn PIN (isteğe bağlı, örn. 1234)"/>
+      <input id="npPin" type="password" class="input" placeholder="Ebeveyn PIN (isteğe bağlı, örn. 1234)"/>
       <button class="btn-primary" onclick="createProfile()">Profili Oluştur</button>
     </div></div>`;
 }
@@ -495,9 +475,10 @@ function stopLive() {
 }
 
 function setTab(t) {
-  if (t !== 'live' && t !== 'fav' && t !== 'sports') stopLive();
+  Menu4.active(t);
+  if(state.tab!==t){stopLive();state.current=null;state.epgNow='';}
   state.tab = t; state.cat = 'Tümü'; state.search = '';
-  ['home','live','sports','movies','series','watchlist','fav','search','add','settings'].forEach(x => {
+  ['home','live','guide','sports','movies','series','watchlist','fav','search','add','settings'].forEach(x => {
     const el = document.getElementById('nav_' + x);
     if (el) el.classList.toggle('active', x === t);
   });
@@ -505,79 +486,26 @@ function setTab(t) {
 }
 
 function filteredByProfile(list, kind) {
-  let out = list;
+  let out = list.filter(c=>!state.hidden.has(c.kind+':'+c.group));
   if (kind) out = out.filter(c => !state.hidden.has(kind + ':' + c.group));
   if (!activeProfile.kids) return out;
   return out.filter(c => !ADULT_RE.test(c.group + ' ' + c.name) && KIDS_RE.test(c.group + ' ' + c.name));
 }
 
 function renderWorkspace() {
+  Menu4.active(state.tab);
   const prevCatScroll = document.querySelector('.ott-cats .scroll-col')?.scrollTop || 0;
   const ws = document.getElementById('workspace');
 
   if (state.tab === 'home') {
-    const allVis = filteredByProfile(state.channels, null);
-    const movies = allVis.filter(c => c.kind === 'MOVIE').sort((a,b) => ((b.added||0)-(a.added||0)) || (Number(b.sid||0)-Number(a.sid||0)));
-    const series = allVis.filter(c => c.kind === 'SERIES').sort((a,b) => ((b.added||0)-(a.added||0)) || (Number(b.sid||0)-Number(a.sid||0)));
-    const sports = allVis.filter(c => c.kind === 'LIVE' && SPORTS_RE.test(c.name + ' ' + c.group)).slice(0, 20);
-    const contItems = allVis.filter(c => (state.progress[c.url] || 0) > 10).slice(0, 15);
-    const hero = series[0] || movies[0] || null;
-    window._homeMovies = movies.slice(0, 20);
-    window._homeSeries = series.slice(0, 20);
-    window._homeSports = sports;
-    window._homeCont = contItems;
-    window._homeHero = hero;
-
-    ws.innerHTML = `<div class="vod-wrap">
-      ${hero ? `<div class="hero-banner">
-        <div style="display:flex;align-items:center;gap:8px;font-size:11.5px">
-          <span style="padding:3px 9px;border-radius:6px;background:rgba(245,199,107,.2);border:1px solid rgba(245,199,107,.6);color:var(--gold);font-weight:800">✦ ÖNE ÇIKAN</span>
-          <span style="color:var(--muted)">${hero.kind==='SERIES'?'Dizi':'Film'} · ${hero.group}</span>
-        </div>
-        <div style="font-size:28px;font-weight:800;letter-spacing:-.4px">${hero.name}</div>
-        ${hero.plot ? `<div style="font-size:13px;color:var(--muted);max-width:580px;line-height:1.45">${hero.plot.slice(0,180)}</div>` : ''}
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
-          <button class="btn-primary" onclick="if(window._homeHero.kind==='SERIES'){openSeriesModal(window._homeHero);}else{openMovieDetailModal(window._homeHero);}">▶ ${hero.kind==='SERIES'?'Sezonları Gör & İzle':'Hemen İzle'}</button>
-          <button class="glass-btn gold" onclick="toggleWatchlist(window._homeHero.url);renderWorkspace();">${state.watchlist.has(hero.url)?'✓ Listede':'🔖 Sonra İzle'}</button>
-          <button class="glass-btn" onclick="setTab('live')">📺 Canlı TV'ye Geç</button>
-        </div>
-      </div>` : `<div class="hero-banner">
-        <div style="font-size:24px;font-weight:800;color:var(--gold)">FreeIPTV Players'a Hoş Geldin!</div>
-        <div style="font-size:13px;color:var(--muted)">Sağ üstten <b>＋ Ekle</b> butonuna basarak IPTV hesabını bağla; Canlı TV, Filmler ve Diziler Netflix düzeninde burada açılsın.</div>
-        <div><button class="btn-primary" onclick="setTab('add')">＋ IPTV Hesabı Ekle</button></div>
-      </div>`}
-
-      ${contItems.length ? `<div>
-        <div style="font-size:14px;font-weight:800;color:var(--gold);margin-bottom:8px">▶ Kaldığın Yerden Devam Et</div>
-        <div class="nf-row">${contItems.map((m, i) => `<div class="nf-tile" onclick="window._vodList=window._homeCont;openVod(${i})">
-          <div class="poster-art" style="height:120px">${m.logo ? `<img src="${m.logo}" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()"/>` : `<span style="font-size:24px;color:var(--gold)">▶</span>`}</div>
-          <div class="poster-info"><div class="poster-title">${m.name}</div><div class="poster-sub" style="color:var(--gold)">▶ ${fmtTime(state.progress[m.url])}</div></div>
-        </div>`).join('')}</div>
-      </div>` : ''}
-
-      ${sports.length ? `<div>
-        <div style="font-size:14px;font-weight:800;margin-bottom:8px">⚽ Canlı Maç & Spor Kanalları</div>
-        <div class="nf-row">${sports.map((c, i) => `<button class="glass-btn" style="padding:10px 14px;white-space:nowrap" onclick="state.tab='live';state.current=window._homeSports[${i}];renderWorkspace();">📺 ${c.name}</button>`).join('')}</div>
-      </div>` : ''}
-
-      ${window._homeMovies.length ? `<div>
-        <div style="font-size:14px;font-weight:800;margin-bottom:8px">🔥 Son Eklenen Filmler</div>
-        <div class="nf-row">${window._homeMovies.map((m, i) => `<div class="nf-tile" onclick="window._vodList=window._homeMovies;openVod(${i})">
-          <div class="poster-art" style="height:185px">${m.logo ? `<img src="${m.logo}" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()"/>` : `<span style="font-size:24px;color:var(--gold)">🎬</span>`}</div>
-          <div class="poster-info"><div class="poster-title">${m.name}</div><div class="poster-sub">${m.group}</div></div>
-        </div>`).join('')}</div>
-      </div>` : ''}
-
-      ${window._homeSeries.length ? `<div>
-        <div style="font-size:14px;font-weight:800;margin-bottom:8px">🎞 Son Eklenen Diziler</div>
-        <div class="nf-row">${window._homeSeries.map((s, i) => `<div class="nf-tile" onclick="window._vodList=window._homeSeries;openVod(${i})">
-          <div class="poster-art" style="height:185px">${s.logo ? `<img src="${s.logo}" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()"/>` : `<span style="font-size:24px;color:var(--gold)">🎞</span>`}</div>
-          <div class="poster-info"><div class="poster-title">${s.name}</div><div class="poster-sub">${s.group}</div></div>
-        </div>`).join('')}</div>
-      </div>` : ''}
-    </div>`;
+    const extras=Menu4.node('div','bar4'),start=Menu4.node('div','bar4');
+    extras.append(Menu4.btn('🔍 Ara',()=>setTab('search')),Menu4.btn('Sonra İzle',()=>setTab('watchlist')),Menu4.btn('Son izlenenler',()=>setTab('recent')));
+    start.append(Menu4.btn('Giriş yap',()=>location.href='./qr.html'),Menu4.btn('QR ile giriş',()=>location.href='./qr.html','pill4 action4'),Menu4.btn('Elle ekle',()=>setTab('add')));
+    const rows=filteredByProfile(state.channels,null).slice().sort((a,b)=>(Number(b.added)||0)-(Number(a.added)||0)||(Number(b.sid)||0)-(Number(a.sid)||0));
+    Menu4.home(ws,rows,state.progress,setTab,open4,{start,end:extras,sport:c=>c.kind==='LIVE'&&SPORTS_RE.test(c.group+' '+c.name),fav:c=>state.favs.has(c.url),name:state.channels.length?state.activePlaylistName:''});
     return;
   }
+  if (state.tab==='guide'||state.tab==='recent'){listing4(ws,state.tab);return;}
   if (state.tab === 'search') {
     const q = state.search.trim().toLowerCase();
     const all = filteredByProfile(state.channels, null);
@@ -605,14 +533,7 @@ function renderWorkspace() {
 
   if (state.tab === 'add') {
     const qrParam = new URLSearchParams(location.search).get('qr');
-    const qrCard = qrParam ? `
-      <div style="background:var(--card);border:1px solid rgba(91,155,255,.5);border-radius:14px;padding:16px;text-align:center">
-        <div style="background:#fff;display:inline-block;padding:8px;border-radius:12px">
-          <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(qrParam)}" width="160" height="160" alt="QR"/>
-        </div>
-        <div style="font-size:13px;font-weight:700;margin-top:8px">Telefon Kamerasıyla Okutun (${activeProfile.name})</div>
-        <div style="font-size:12px;color:var(--blue);font-weight:600;margin-top:2px">${qrParam}</div>
-      </div>` : '';
+    const qrCard = '<a class="pill4 action4" href="./qr.html">QR ile giriş</a><div id="localQR"></div>';
     ws.innerHTML = `<div class="center-panel"><div class="card-box">
       <div style="font-size:19px;font-weight:800;color:var(--gold)">Liste Ekle · ${activeProfile.name}</div>
       ${state.xtream ? `<div style="background:var(--card);border:1px solid rgba(245,199,107,.5);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px;font-size:12.5px">
@@ -646,6 +567,9 @@ function renderWorkspace() {
         <b style="color:var(--muted)">Yasal Uyarı / Legal Disclaimer:</b> FreeIPTV Players yalnızca bir medya oynatıcıdır; hiçbir kanal, film, dizi veya oynatma listesi barındırmaz, sağlamaz ve satmaz. Kullanıcılar kendi yasal listelerinden bizzat sorumludur. / FreeIPTV Players is strictly a media player and does not provide, host, or sell any channels or playlists.
       </div>
     </div></div>`;
+    if(qrParam && /^http:\/\/(?:192\.168\.\d{1,3}\.\d{1,3}|10(?:\.\d{1,3}){3}|172\.(?:1[6-9]|2\d|3[01])(?:\.\d{1,3}){2}):\d{1,5}\/[A-Za-z0-9_/?&=.-]{0,200}$/.test(qrParam)){
+      const dst=document.getElementById('localQR');Menu4.code(dst,qrParam);dst.append(Menu4.node('p','hint4','Aynı Wi-Fi ağındaki telefonla tara.'));
+    }
     return;
   }
 
@@ -654,6 +578,7 @@ function renderWorkspace() {
     const expStr = acc && acc.exp_date ? new Date(Number(acc.exp_date) * 1000).toLocaleDateString('tr-TR') : '—';
     ws.innerHTML = `<div class="center-panel"><div class="card-box">
       <div style="font-size:19px;font-weight:800;color:var(--gold)">Ayarlar · ${activeProfile.name}</div>
+      <div class="bar4"><a class="pill4 action4" href="./qr.html">QR ile giriş</a><button class="pill4" onclick="setTab('search')">Ara</button><button class="pill4" onclick="setTab('watchlist')">Sonra İzle</button></div>
       <div style="font-size:13px;color:var(--muted)">Aktif Profil: <b style="color:var(--text)">${activeProfile.name}</b> ${activeProfile.kids ? '(🛡 Çocuk Kilidi Açık)' : ''}</div>
       ${acc ? `<div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px;font-size:12.5px">
         <div style="color:var(--gold);font-weight:700">Abonelik & Hesap Bilgisi</div>
@@ -714,43 +639,40 @@ function renderWorkspace() {
       state.tab === 'fav' ? state.channels.filter(c => state.favs.has(c.url))
       : state.tab === 'sports' ? state.channels.filter(c => c.kind === 'LIVE' && SPORTS_RE.test(c.name + ' ' + c.group))
       : state.channels.filter(c => c.kind === 'LIVE'),
-      state.tab === 'live' ? 'LIVE' : null
+      state.tab === 'live' || state.tab === 'sports' ? 'LIVE' : null
     );
-    const catCounts = {};
+    const catCounts = Object.create(null);
     base.forEach(c => { catCounts[c.group] = (catCounts[c.group] || 0) + 1; });
     const cats = ['Tümü', ...Object.keys(catCounts).sort()];
     if (!cats.includes(state.cat)) state.cat = 'Tümü';
     const q = state.search.toLowerCase();
     const list = base.filter(c => (state.cat === 'Tümü' || c.group === state.cat) && (!q || c.name.toLowerCase().includes(q) || c.group.toLowerCase().includes(q)));
 
+    const html4=x=>String(x??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const order=state.liveOrder||0;
+    Menu4.ordered(list,order);
     window._cats = cats;
     ws.innerHTML = `
       <div class="ott-cats">
-        <div class="pane-head"><div class="pane-title"><span>KATEGORİLER (${cats.length - 1})</span><button class="glass-btn" style="padding:3px 7px;font-size:10px" onclick="openCatManager('LIVE')">🗂 Gizle</button></div></div>
+        <div class="pane-head"><div class="pane-title"><span>KATEGORİLER</span><button class="glass-btn" style="padding:3px 7px;font-size:10px" onclick="openCatManager('LIVE')">Düzenle</button></div></div>
         <div class="scroll-col">
           ${cats.map((c, ci) => `<div class="ott-cat ${c===state.cat?'active':''}" onclick="state.cat=window._cats[${ci}];renderWorkspace();">
-            <span>${c}</span><span class="ott-count">${c==='Tümü'?base.length:catCounts[c]}</span>
+            <span>${html4(c)}</span><span class="ott-count">${c==='Tümü'?base.length:catCounts[c]}</span>
           </div>`).join('')}
         </div>
       </div>
       <div class="ott-channels">
-        <div class="pane-head">
-          <div class="pane-title"><span>${state.cat}</span><span>${list.length}</span></div>
-          <input id="liveSearch" class="input" value="${state.search}" placeholder="Kanal ara (beIN, TRT, Spor...)"/>
+        <div class="tools4">
+          <input id="liveSearch" class="input" value="${html4(state.search)}" placeholder="🔍 Kanal ara..."/>
+          <button type="button" class="pill4" aria-label="Sırala" onclick="state.liveOrder=((state.liveOrder||0)+1)%4;renderWorkspace()">${['⇅','A–Z','Z–A','Yeni'][order]}</button>
         </div>
-        <div class="scroll-col" id="liveList">
-          ${list.map((c, idx) => `<div class="ch-row ${state.current && state.current.url===c.url?'active':''}" onclick="playLiveByIdx(${idx})">
-            <div class="ch-icon">${c.logo ? `<img src="${c.logo}" loading="lazy" onerror="this.remove()"/>` : c.name.slice(0,2).toUpperCase()}</div>
-            <div class="ch-name">${c.name}</div>
-            <span style="color:${state.favs.has(c.url)?'var(--gold)':'var(--faint)'};font-size:14px" onclick="event.stopPropagation();toggleFav('${c.url.replace(/'/g,"\\'")}')">${state.favs.has(c.url)?'★':'☆'}</span>
-          </div>`).join('') || `<div style="padding:24px;text-align:center;color:var(--muted);font-size:12px">Henüz kanal yok. Soldan <b>＋ Ekle</b> sekmesine basıp listenizi yükleyin.</div>`}
-        </div>
+        <div class="scroll-col" id="liveList"></div>
       </div>
       <div class="player-pane">
         <div class="video-wrap" id="liveWrap" onmousemove="wakeHud()" onclick="toggleLivePlay()">
           <video id="liveVideo" playsinline autoplay></video>
           <div class="live-hud" id="liveHud">
-            <div class="live-pill"><span class="dot-live"></span><span id="liveTitle">${state.current ? state.current.name : 'Kanal Seçin'}</span><span id="liveEpg" style="color:var(--gold);font-weight:500;font-size:11.5px">${state.epgNow ? ' · ' + state.epgNow : ''}</span></div>
+            <div class="live-pill"><span class="dot-live"></span><span id="liveTitle">${state.current ? html4(state.current.name) : 'Kanal Seçin'}</span><span id="liveEpg" style="color:var(--gold);font-weight:500;font-size:11.5px">${state.epgNow ? ' · ' + html4(state.epgNow) : ''}</span></div>
             <div class="live-strip">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
                 <span style="font-size:11px;font-weight:700;color:var(--gold)">📺 Hızlı Kanal Şeridi</span>
@@ -764,13 +686,35 @@ function renderWorkspace() {
                 </div>
               </div>
               <div class="strip-list">
-                ${list.slice(0, 30).map((c, si) => `<button class="glass-btn ${state.current && state.current.url===c.url?'gold':''}" style="padding:5px 10px;font-size:11px;white-space:nowrap" onclick="event.stopPropagation();playLiveByIdx(${si})">${c.name}</button>`).join('')}
+                ${list.slice(0, 30).map((c, si) => `<button class="glass-btn ${state.current && state.current.url===c.url?'gold':''}" style="padding:5px 10px;font-size:11px;white-space:nowrap" onclick="event.stopPropagation();playLiveByIdx(${si})">${html4(c.name)}</button>`).join('')}
               </div>
             </div>
           </div>
         </div>
       </div>`;
     window._liveList = list;
+
+    const out4=document.getElementById('liveList');
+    let rendered=0;
+    function append4(until){
+      const frag=document.createDocumentFragment();
+      for(;rendered<Math.min(list.length,until);rendered++){
+        const idx=rendered,c=list[idx],row=Menu4.channel(c,()=>playLiveByIdx(idx),ch=>toggleFav(ch.url),state.favs.has(c.url));
+        if(state.current?.url===c.url)row.classList.add('active');frag.append(row)
+      }
+      out4.append(frag);
+    }
+    append4(80);
+    out4.onscroll=()=>{if(out4.scrollHeight-out4.scrollTop-out4.clientHeight<280)append4(rendered+80)};
+    if(!list.length){
+      out4.append(Menu4.node('p','hint4','Bu seçimde içerik yok.'));
+      if(!state.channels.length)out4.append(Menu4.btn('QR ile giriş',()=>location.href='./qr.html','pill4 action4'),Menu4.btn('Elle ekle',()=>setTab('add')))
+    }
+    if(!state.current){
+      const info=Menu4.node('div','emptyLive4','📡 Canlı Yayın');
+      info.append(Menu4.node('small','','Aşağıdan kategori ve kanal seçin'));
+      document.getElementById('liveWrap').append(info);
+    }
     const catCol = document.querySelector('.ott-cats .scroll-col');
     if (catCol) catCol.scrollTop = prevCatScroll;
     const ls = document.getElementById('liveSearch');
@@ -785,7 +729,7 @@ function renderWorkspace() {
   const base = isWatchlist
     ? filteredByProfile(state.channels.filter(c => state.watchlist.has(c.url)), null)
     : filteredByProfile(state.channels.filter(c => c.kind === kind), kind);
-  const catCounts = {};
+  const catCounts = Object.create(null);
   base.forEach(c => { catCounts[c.group] = (catCounts[c.group] || 0) + 1; });
   const cats = ['Tümü', ...Object.keys(catCounts).sort()];
   if (!cats.includes(state.cat)) state.cat = 'Tümü';
@@ -842,11 +786,13 @@ function toggleFav(url) {
 function playLiveByIdx(idx) {
   const item = (window._liveList || [])[idx];
   if (!item) return;
+  if(item.kind!=='LIVE'){open4(item);return;}
+  document.querySelector('.emptyLive4')?.remove();
   if (state.current && state.current.url !== item.url) state.prevLive = state.current;
   state.current = item; state.epgNow = '';
   const t = document.getElementById('liveTitle'); if (t) t.textContent = item.name;
   const e = document.getElementById('liveEpg'); if (e) e.textContent = '';
-  document.querySelectorAll('.ch-row').forEach((el, i) => el.classList.toggle('active', i === idx));
+  document.querySelectorAll('#liveList .station4').forEach((el, i) => el.classList.toggle('active', i === idx));
   attachStream(document.getElementById('liveVideo'), item.url, true);
   if (item.sid) fetchLiveEpg(item.sid);
   wakeHud();
@@ -1474,7 +1420,55 @@ async function checkGithubUpdate() {
   }
 }
 
+function guest4(){
+  if(!profiles.some(p=>p.id==='guest'))profiles.push({...DEFAULT_PROFILES[0]});
+  return selectProfile('guest')
+}
+function open4(c){
+  if(c.kind==='LIVE'){state.current=c;state.tab='live';state.cat=c.group;state.search='';renderWorkspace();const i=window._liveList.indexOf(c);if(i>=0&&c.sid)fetchLiveEpg(c.sid)}
+  else if(c.kind==='SERIES')openSeriesModal(c);
+  else openMovieDetailModal(c)
+}
+function listing4(ws,mode){
+  const {node,btn}=Menu4, main=node('div','guide4'), query=node('input'),content=node('div','guideRows4');
+  const guide=mode==='guide';
+  const rows=filteredByProfile(state.channels,null).filter(c=>guide?c.kind==='LIVE':c.kind!=='LIVE'&&Number(state.progress[c.url])>5);
+  query.type='search';query.placeholder=guide?'🔍 Kanal ara...':'🔍 Film veya dizi ara...';
+  main.append(node('h2','gold4',guide?'📅 Rehber':'▶ Kaldığın Yerden Devam Et'),query,content);ws.replaceChildren(main);
+  function draw(){
+    content.replaceChildren();
+    const list=rows.filter(c=>(c.name+' '+c.group).toLocaleLowerCase('tr').includes(query.value.toLocaleLowerCase('tr')));
+    if(!list.length){content.append(node('p','hint4',state.channels.length?'Bu seçimde içerik yok.':'İzlemeye başlamak için listenizi ekleyin.'),btn('＋ Ekle',()=>setTab('add')));return}
+    let next=0;
+    function more(){
+      for(const c of list.slice(next,next+80)){
+        const row=node('div','row4'),about=node('span'),detail=node('small','',guide?c.group:fmtTime(state.progress[c.url]));
+        about.append(node('b','',c.name),detail);row.append(about);
+        if(guide&&state.xtream&&c.sid){
+          const info=btn('Programlar',async()=>{
+            info.disabled=true;detail.textContent='Yükleniyor…';
+            try{
+              const {b,u,p}=state.xtream;
+              const res=await smartFetch(b+'/player_api.php?username='+u+'&password='+p+'&action=get_short_epg&limit=6&stream_id='+encodeURIComponent(c.sid));
+              const events=(await res.json()).epg_listings||[];
+              detail.textContent=events.map(v=>{let title=v.title||'';try{title=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(title),r=>r.charCodeAt(0)))}catch{}return (v.start||'').slice(11,16)+' '+title}).join(' • ')||'Program bilgisi yok.';
+            }catch{detail.textContent='Rehbere ulaşılamadı.'}finally{info.disabled=false}
+          });
+          row.append(info)
+        }
+        row.append(btn('▶ İzle',()=>open4(c),'pill4 blue4'));content.append(row);
+      }
+      next+=80;
+      if(next<list.length){const b=btn('Devamını göster',()=>{b.remove();more()});content.append(b)}
+    }
+    more();
+  }
+  query.addEventListener('input',draw);draw()
+}
+Menu4.mount(setTab,toggleGlobalMute,openProfileScreen);
 renderProfiles();
+if(!localStorage.getItem('fp_profiles')&&!new URLSearchParams(location.search).get('qr'))guest4();
+else if(new URLSearchParams(location.search).get('qr')&&!localStorage.getItem('fp_profiles'))guest4().then(()=>setTab('add'));
 </script>
 </body>
 </html>
