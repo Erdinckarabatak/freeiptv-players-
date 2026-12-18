@@ -132,17 +132,17 @@
       <img src="../icon.svg" width="84" height="84" alt="">
       <div>
         <h1>Free IPTV Player</h1>
-        <p class="version">Android · <span id="version">v79.0</span></p>
+        <p class="version">Android · <span id="version">v80.0</span></p>
       </div>
     </header>
     <p class="intro">Kendi IPTV listenle canlı TV, film ve dizi izle. Uygulamaya kanal veya abonelik dahil değildir.</p>
     <nav class="downloads" aria-label="Cihazına uygun APK’yı indir">
-      <a class="download mobile" id="phone" href="https://github.com/Erdinckarabatak/freeiptv-players-/releases/download/v79/FreeIPTV-Telefon-v79.apk">
+      <a class="download mobile" id="phone" href="https://github.com/Erdinckarabatak/freeiptv-players-/releases/download/v80/FreeIPTV-Telefon-v80.apk">
         <span class="device" aria-hidden="true"><i></i></span>
         <span>Android telefon ve tablet<small>APK’yı indir</small></span>
         <span class="arrow" aria-hidden="true"></span>
       </a>
-      <a class="download tv" id="tv" href="https://github.com/Erdinckarabatak/freeiptv-players-/releases/download/v79/FreeIPTV-TV-v79.apk">
+      <a class="download tv" id="tv" href="https://github.com/Erdinckarabatak/freeiptv-players-/releases/download/v80/FreeIPTV-TV-v80.apk">
         <span class="device" aria-hidden="true"><i></i></span>
         <span>Android TV ve TV Box<small>APK’yı indir</small></span>
         <span class="arrow" aria-hidden="true"></span>
@@ -168,6 +168,22 @@
     <section>
       <h2>Son güncellemelerde neler değişti?</h2>
       <div class="features">
+        <article>
+          <h3>Ses ve altyazı dilleri</h3>
+          <p><strong>Ses</strong> ve <strong>CC Altyazı</strong> düğmelerinde yayınla gelen seçeneklerin sayısını görebilirsin. Listeyi aşağı kaydırıp dilini seç. Seçili dilin yanında ✓ görünür.</p>
+        </article>
+        <article>
+          <h3>Film ve dizi ayrıntıları</h3>
+          <p>Android TV’de afişin üzerindeyken <strong>OK</strong> tuşunu basılı tut. Ayrıntıları görebilir ve varsa farklı bir bölüm seçebilirsin.</p>
+        </article>
+        <article>
+          <h3>Android TV’de yeni menü</h3>
+          <p>Açık bölümün altında mavi çizgi var. Kumandayla üzerine geldiğin simge sarı renkte, kanal ve afişler sarı çerçeveyle görünür. Arama için üst menüden <strong>Ara</strong>’yı seç.</p>
+        </article>
+        <article>
+          <h3>Tek tuşla tam ekran</h3>
+          <p>Kanala, filme veya diziye gel ve bir kez <strong>OK</strong>’ye bas. <strong>Geri</strong> ile listede izlediğin içeriğe dön. Yarım kalan içerikte kaldığın yerden devam edebilirsin.</p>
+        </article>
         <article>
           <h3>Film ve dizi afişleri</h3>
           <p>Telefon ve tablette afişler artık kare. Başlıklar daha büyük ve iki satıra kadar gösteriliyor. Telefonda sütun sayısı ekran genişliğine göre değişiyor.</p>
@@ -206,7 +222,7 @@
       if (!response.ok) return;
       const release = await response.json();
       const tag = release.tag_name;
-      if (release.draft || release.prerelease || !/^v[0-9]+$/.test(tag) || Number(tag.slice(1)) <= 79) return;
+      if (release.draft || release.prerelease || !/^v[0-9]+$/.test(tag) || Number(tag.slice(1)) <= 80) return;
       const base = 'https://github.com/' + repository + '/releases/download/' + tag + '/';
       const download = label => release.assets.find(asset =>
         asset.name === 'FreeIPTV-' + label + '-' + tag + '.apk' &&
