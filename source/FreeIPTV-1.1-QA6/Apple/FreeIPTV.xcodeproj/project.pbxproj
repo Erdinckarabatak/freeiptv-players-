@@ -1,0 +1,944 @@
+// !$*UTF8*$!
+{
+archiveVersion = 1;
+classes = {
+};
+objectVersion = 56;
+objects = {
+175A69621C5AFB5A4531DD94 = {
+isa = "PBXFileReference";
+lastKnownFileType = "sourcecode.swift";
+path = "Sources/AndroidImport.swift";
+sourceTree = "<group>";
+};
+A02CCE8474EB2891538F6B60 = {
+isa = "PBXFileReference";
+lastKnownFileType = "sourcecode.swift";
+path = "Sources/AndroidMenu.swift";
+sourceTree = "<group>";
+};
+AAFC95544C0461584E91BC85 = {
+isa = "PBXFileReference";
+lastKnownFileType = "sourcecode.swift";
+path = "Sources/App.swift";
+sourceTree = "<group>";
+};
+A47D13ACFBBF9707925DC610 = {
+isa = "PBXFileReference";
+lastKnownFileType = "sourcecode.swift";
+path = "Sources/Catalog.swift";
+sourceTree = "<group>";
+};
+A8048883909C4060ABF2339F = {
+isa = "PBXFileReference";
+lastKnownFileType = "sourcecode.swift";
+path = "Sources/ChannelStore.swift";
+sourceTree = "<group>";
+};
+814E1B4B2B9E91A973AC714F = {
+isa = "PBXFileReference";
+lastKnownFileType = "sourcecode.swift";
+path = "Sources/CloudWire.swift";
+sourceTree = "<group>";
+};
+D0B013B8A69B65DA8A319679 = {
+isa = "PBXFileReference";
+lastKnownFileType = "sourcecode.swift";
+path = "Sources/Engine.swift";
+sourceTree = "<group>";
+};
+B718F8CADCFD2A0A284249F1 = {
+isa = "PBXFileReference";
+lastKnownFileType = "sourcecode.swift";
+path = "Sources/Exchange.swift";
+sourceTree = "<group>";
+};
+33432AE9BE2C2AF4498B0EDC = {
+isa = "PBXFileReference";
+lastKnownFileType = "sourcecode.swift";
+path = "Sources/Guide.swift";
+sourceTree = "<group>";
+};
+98257B7034596E8A311966EA = {
+isa = "PBXFileReference";
+lastKnownFileType = "sourcecode.swift";
+path = "Sources/Home.swift";
+sourceTree = "<group>";
+};
+D03465DA8251A2BA3C30ABC9 = {
+isa = "PBXFileReference";
+lastKnownFileType = "sourcecode.swift";
+path = "Sources/Legacy.swift";
+sourceTree = "<group>";
+};
+9606B93318165AA62CE947CC = {
+isa = "PBXFileReference";
+lastKnownFileType = "sourcecode.swift";
+path = "Sources/Library.swift";
+sourceTree = "<group>";
+};
+BD29AF0500514D11F2923869 = {
+isa = "PBXFileReference";
+lastKnownFileType = "sourcecode.swift";
+path = "Sources/LiveDeck.swift";
+sourceTree = "<group>";
+};
+AA9CF0940733D60328A13C8D = {
+isa = "PBXFileReference";
+lastKnownFileType = "sourcecode.swift";
+path = "Sources/Membership.swift";
+sourceTree = "<group>";
+};
+E089B7550AF7BC1BCEFFDAF5 = {
+isa = "PBXFileReference";
+lastKnownFileType = "sourcecode.swift";
+path = "Sources/Notices.swift";
+sourceTree = "<group>";
+};
+851DD92BF375A0F5C9CB3DAE = {
+isa = "PBXFileReference";
+lastKnownFileType = "sourcecode.swift";
+path = "Sources/Options.swift";
+sourceTree = "<group>";
+};
+2FA2968D1CA17FC68FEAF1AC = {
+isa = "PBXFileReference";
+lastKnownFileType = "sourcecode.swift";
+path = "Sources/Pair.swift";
+sourceTree = "<group>";
+};
+A9FC493F7C9FD99265904A68 = {
+isa = "PBXFileReference";
+lastKnownFileType = "sourcecode.swift";
+path = "Sources/Player.swift";
+sourceTree = "<group>";
+};
+12AFBCE072CC643AD66F4434 = {
+isa = "PBXFileReference";
+lastKnownFileType = "sourcecode.swift";
+path = "Sources/Provider.swift";
+sourceTree = "<group>";
+};
+F43555EC06713F9326FDB1D5 = {
+isa = "PBXFileReference";
+lastKnownFileType = "sourcecode.swift";
+path = "Sources/Recording.swift";
+sourceTree = "<group>";
+};
+8D51DB54E3CC259281AB283F = {
+isa = "PBXFileReference";
+lastKnownFileType = "sourcecode.swift";
+path = "Sources/Settings.swift";
+sourceTree = "<group>";
+};
+26B2A637F7DC4079D5AB78A5 = {
+isa = "PBXFileReference";
+lastKnownFileType = "text.xml";
+path = "PrivacyInfo.xcprivacy";
+sourceTree = "<group>";
+};
+593C0B51BC12A6264B9310F4 = {
+isa = "PBXFileReference";
+lastKnownFileType = "file";
+path = "Fonts/outfit_bold.ttf";
+sourceTree = "<group>";
+};
+F6BFFCEEC922B5AF4E305BF6 = {
+isa = "PBXFileReference";
+lastKnownFileType = "file";
+path = "Fonts/outfit_medium.ttf";
+sourceTree = "<group>";
+};
+60B0BDCB1CC4C78D7B8D8D6B = {
+isa = "PBXFileReference";
+lastKnownFileType = "file";
+path = "Fonts/outfit_regular.ttf";
+sourceTree = "<group>";
+};
+707905E8D159D255497C31F8 = {
+isa = "PBXFileReference";
+lastKnownFileType = "file";
+path = "Fonts/outfit_semibold.ttf";
+sourceTree = "<group>";
+};
+D7D8DFE604E0EB5B9646B4F9 = {
+isa = "PBXFileReference";
+lastKnownFileType = "wrapper.xcframework";
+path = "Vendor/MobileVLCKit/MobileVLCKit-binary/MobileVLCKit.xcframework";
+sourceTree = "<group>";
+};
+BA05CC710D8EAFCD592002A6 = {
+isa = "PBXFileReference";
+lastKnownFileType = "text";
+path = "Vendor/MobileVLCKit/MobileVLCKit-binary/COPYING.txt";
+sourceTree = "<group>";
+};
+AEF99ECB4E823C2773E56FCB = {
+isa = "PBXFileReference";
+lastKnownFileType = "folder.assetcatalog";
+path = "Assets/Mobile.xcassets";
+sourceTree = "<group>";
+};
+9A70E1D0DDE676565039F6C5 = {
+isa = "PBXBuildFile";
+fileRef = "175A69621C5AFB5A4531DD94";
+};
+F38D9732654E93DCE37549C8 = {
+isa = "PBXBuildFile";
+fileRef = "A02CCE8474EB2891538F6B60";
+};
+0EBF50224E2FB3FFD27BAACE = {
+isa = "PBXBuildFile";
+fileRef = "AAFC95544C0461584E91BC85";
+};
+8019072836AA30C5CB907D02 = {
+isa = "PBXBuildFile";
+fileRef = "A47D13ACFBBF9707925DC610";
+};
+DCE21CA80930B2AC121E54E4 = {
+isa = "PBXBuildFile";
+fileRef = "A8048883909C4060ABF2339F";
+};
+9DA142EA375C8B4B687B7C75 = {
+isa = "PBXBuildFile";
+fileRef = "814E1B4B2B9E91A973AC714F";
+};
+A2A583D75ED08F64BE079949 = {
+isa = "PBXBuildFile";
+fileRef = "D0B013B8A69B65DA8A319679";
+};
+78F580C71868FD0A57AEA9F4 = {
+isa = "PBXBuildFile";
+fileRef = "B718F8CADCFD2A0A284249F1";
+};
+B24DCCD3AE3D477E2EA97A82 = {
+isa = "PBXBuildFile";
+fileRef = "33432AE9BE2C2AF4498B0EDC";
+};
+AB1F44CBFD6C1FC3BCCDE8BF = {
+isa = "PBXBuildFile";
+fileRef = "98257B7034596E8A311966EA";
+};
+18D2AAB418945C71548CB72F = {
+isa = "PBXBuildFile";
+fileRef = "D03465DA8251A2BA3C30ABC9";
+};
+4B8BC26196B9E63483416337 = {
+isa = "PBXBuildFile";
+fileRef = "9606B93318165AA62CE947CC";
+};
+607DB1F9EC45B43CF98FD8FA = {
+isa = "PBXBuildFile";
+fileRef = "BD29AF0500514D11F2923869";
+};
+1EE08AC5EB9F72DB95E1454E = {
+isa = "PBXBuildFile";
+fileRef = "AA9CF0940733D60328A13C8D";
+};
+69E302E2CFF46D46EB5F6CA2 = {
+isa = "PBXBuildFile";
+fileRef = "E089B7550AF7BC1BCEFFDAF5";
+};
+FCDEF4821E4F43AA69F12183 = {
+isa = "PBXBuildFile";
+fileRef = "851DD92BF375A0F5C9CB3DAE";
+};
+8A32DD1FF2BF3E98725744CE = {
+isa = "PBXBuildFile";
+fileRef = "2FA2968D1CA17FC68FEAF1AC";
+};
+0BD1AD2627F88DBB22E085A4 = {
+isa = "PBXBuildFile";
+fileRef = "A9FC493F7C9FD99265904A68";
+};
+607D9E691879630014968EBD = {
+isa = "PBXBuildFile";
+fileRef = "12AFBCE072CC643AD66F4434";
+};
+26AE8BED75946DA628DAFB7B = {
+isa = "PBXBuildFile";
+fileRef = "F43555EC06713F9326FDB1D5";
+};
+E09730A0DF3AE3D0D98AAD8B = {
+isa = "PBXBuildFile";
+fileRef = "8D51DB54E3CC259281AB283F";
+};
+4859E772A3957F31A3A74819 = {
+isa = "PBXSourcesBuildPhase";
+buildActionMask = 2147483647;
+files = ("9A70E1D0DDE676565039F6C5","F38D9732654E93DCE37549C8","0EBF50224E2FB3FFD27BAACE","8019072836AA30C5CB907D02","DCE21CA80930B2AC121E54E4","9DA142EA375C8B4B687B7C75","A2A583D75ED08F64BE079949","78F580C71868FD0A57AEA9F4","B24DCCD3AE3D477E2EA97A82","AB1F44CBFD6C1FC3BCCDE8BF","18D2AAB418945C71548CB72F","4B8BC26196B9E63483416337","607DB1F9EC45B43CF98FD8FA","1EE08AC5EB9F72DB95E1454E","69E302E2CFF46D46EB5F6CA2","FCDEF4821E4F43AA69F12183","8A32DD1FF2BF3E98725744CE","0BD1AD2627F88DBB22E085A4","607D9E691879630014968EBD","26AE8BED75946DA628DAFB7B","E09730A0DF3AE3D0D98AAD8B");
+runOnlyForDeploymentPostprocessing = 0;
+};
+2C233AC2B5E0AF127A3D602F = {
+isa = "PBXBuildFile";
+fileRef = "D7D8DFE604E0EB5B9646B4F9";
+};
+ABA53579B85DBEB8A050FCED = {
+isa = "PBXFrameworksBuildPhase";
+buildActionMask = 2147483647;
+files = ("2C233AC2B5E0AF127A3D602F");
+runOnlyForDeploymentPostprocessing = 0;
+};
+153FE14A4B78B277EFC3AA9E = {
+isa = "PBXBuildFile";
+fileRef = "26B2A637F7DC4079D5AB78A5";
+};
+5F42F2424614E8C11034C127 = {
+isa = "PBXBuildFile";
+fileRef = "593C0B51BC12A6264B9310F4";
+};
+10B6CBCF04E7B0D0F1A3387F = {
+isa = "PBXBuildFile";
+fileRef = "F6BFFCEEC922B5AF4E305BF6";
+};
+8606D2FA869C53FE74F3536B = {
+isa = "PBXBuildFile";
+fileRef = "60B0BDCB1CC4C78D7B8D8D6B";
+};
+F9AA8F89E3AD133C6A69ECDE = {
+isa = "PBXBuildFile";
+fileRef = "707905E8D159D255497C31F8";
+};
+BCF05C1F3F3811AF5AEF8ABD = {
+isa = "PBXBuildFile";
+fileRef = "BA05CC710D8EAFCD592002A6";
+};
+65FA22A4BF2944DDB368B321 = {
+isa = "PBXBuildFile";
+fileRef = "AEF99ECB4E823C2773E56FCB";
+};
+3E55B030BFABF32DCE66C114 = {
+isa = "PBXResourcesBuildPhase";
+buildActionMask = 2147483647;
+files = ("153FE14A4B78B277EFC3AA9E","5F42F2424614E8C11034C127","10B6CBCF04E7B0D0F1A3387F","8606D2FA869C53FE74F3536B","F9AA8F89E3AD133C6A69ECDE","BCF05C1F3F3811AF5AEF8ABD","65FA22A4BF2944DDB368B321");
+runOnlyForDeploymentPostprocessing = 0;
+};
+17127B5573D2B7D29FF38B19 = {
+isa = "PBXBuildFile";
+fileRef = "D7D8DFE604E0EB5B9646B4F9";
+settings = {
+ATTRIBUTES = ("CodeSignOnCopy","RemoveHeadersOnCopy");
+};
+};
+37CC247E842505F7D40303CA = {
+isa = "PBXCopyFilesBuildPhase";
+buildActionMask = 2147483647;
+dstPath = "";
+dstSubfolderSpec = 10;
+files = ("17127B5573D2B7D29FF38B19");
+name = "Embed Frameworks";
+runOnlyForDeploymentPostprocessing = 0;
+};
+A0D4BED7B821DD2A6C15314B = {
+isa = "PBXFileReference";
+explicitFileType = "wrapper.application";
+path = "FreeIPTV.app";
+sourceTree = "BUILT_PRODUCTS_DIR";
+};
+7DF43B7B14894FB4CFF897C1 = {
+isa = "XCBuildConfiguration";
+name = "Debug";
+buildSettings = {
+SDKROOT = "iphoneos";
+TARGETED_DEVICE_FAMILY = "1,2";
+PRODUCT_BUNDLE_IDENTIFIER = "com.erdinckarabatak.freeiptvplayers";
+PRODUCT_NAME = "FreeIPTV";
+SWIFT_VERSION = "5.0";
+DEVELOPMENT_TEAM = "48646DG599";
+CODE_SIGN_STYLE = "Automatic";
+MARKETING_VERSION = "1.1";
+CURRENT_PROJECT_VERSION = "14";
+ONLY_ACTIVE_ARCH = "YES";
+INFOPLIST_FILE = "Mobile.plist";
+ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+SUPPORTS_MACCATALYST = "NO";
+LD_RUNPATH_SEARCH_PATHS = ("$(inherited)","@executable_path/Frameworks");
+SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+ENABLE_USER_SCRIPT_SANDBOXING = "YES";
+GENERATE_INFOPLIST_FILE = "NO";
+IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG";
+DEBUG_INFORMATION_FORMAT = "dwarf";
+ENABLE_TESTABILITY = "YES";
+};
+};
+BC6D323DFE1385BD870CA960 = {
+isa = "XCBuildConfiguration";
+name = "Release";
+buildSettings = {
+SDKROOT = "iphoneos";
+TARGETED_DEVICE_FAMILY = "1,2";
+PRODUCT_BUNDLE_IDENTIFIER = "com.erdinckarabatak.freeiptvplayers";
+PRODUCT_NAME = "FreeIPTV";
+SWIFT_VERSION = "5.0";
+DEVELOPMENT_TEAM = "48646DG599";
+CODE_SIGN_STYLE = "Automatic";
+MARKETING_VERSION = "1.1";
+CURRENT_PROJECT_VERSION = "14";
+ONLY_ACTIVE_ARCH = "YES";
+INFOPLIST_FILE = "Mobile.plist";
+ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+SUPPORTS_MACCATALYST = "NO";
+LD_RUNPATH_SEARCH_PATHS = ("$(inherited)","@executable_path/Frameworks");
+SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+ENABLE_USER_SCRIPT_SANDBOXING = "YES";
+GENERATE_INFOPLIST_FILE = "NO";
+IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+SWIFT_OPTIMIZATION_LEVEL = "-O";
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+ENABLE_TESTABILITY = "NO";
+};
+};
+A2A2F148C4E9FE845B2BED67 = {
+isa = "XCConfigurationList";
+buildConfigurations = ("7DF43B7B14894FB4CFF897C1","BC6D323DFE1385BD870CA960");
+defaultConfigurationIsVisible = 0;
+defaultConfigurationName = "Release";
+};
+A105CB39BB250F16966AB271 = {
+isa = "PBXNativeTarget";
+buildConfigurationList = "A2A2F148C4E9FE845B2BED67";
+buildPhases = ("4859E772A3957F31A3A74819","ABA53579B85DBEB8A050FCED","3E55B030BFABF32DCE66C114","37CC247E842505F7D40303CA");
+buildRules = ();
+dependencies = ();
+name = "FreeIPTV";
+productName = "FreeIPTV";
+productReference = "A0D4BED7B821DD2A6C15314B";
+productType = "com.apple.product-type.application";
+};
+59C3643120B0CFCE8E3707D6 = {
+isa = "PBXFileReference";
+explicitFileType = "wrapper.cfbundle";
+path = "FreeIPTVUITests.xctest";
+sourceTree = "BUILT_PRODUCTS_DIR";
+};
+1038AC22CADE5932F809E06C = {
+isa = "PBXContainerItemProxy";
+containerPortal = "98F54143AB4E86B28C3AFEE0";
+proxyType = 1;
+remoteGlobalIDString = "A105CB39BB250F16966AB271";
+remoteInfo = "FreeIPTV";
+};
+BC5B8C536191D3013F81FD57 = {
+isa = "PBXTargetDependency";
+target = "A105CB39BB250F16966AB271";
+targetProxy = "1038AC22CADE5932F809E06C";
+};
+8BEC58D3F4F6B90F253766E2 = {
+isa = "PBXFileReference";
+lastKnownFileType = "sourcecode.swift";
+path = "Tests/Navigation.swift";
+sourceTree = "<group>";
+};
+FBE377D3824BE2DBEB628901 = {
+isa = "PBXBuildFile";
+fileRef = "8BEC58D3F4F6B90F253766E2";
+};
+9546B75C23A95F294C850137 = {
+isa = "PBXSourcesBuildPhase";
+buildActionMask = 2147483647;
+files = ("FBE377D3824BE2DBEB628901");
+runOnlyForDeploymentPostprocessing = 0;
+};
+7A8BE5C6DDAE193FC3797A51 = {
+isa = "PBXFrameworksBuildPhase";
+buildActionMask = 2147483647;
+files = ();
+runOnlyForDeploymentPostprocessing = 0;
+};
+8B0B906D65B2D6D0C69308B3 = {
+isa = "PBXResourcesBuildPhase";
+buildActionMask = 2147483647;
+files = ();
+runOnlyForDeploymentPostprocessing = 0;
+};
+82F9AB967F3734621119B8AA = {
+isa = "XCBuildConfiguration";
+name = "Debug";
+buildSettings = {
+SDKROOT = "iphoneos";
+TARGETED_DEVICE_FAMILY = "1,2";
+PRODUCT_BUNDLE_IDENTIFIER = "com.erdinckarabatak.freeiptvplayers.uitests";
+PRODUCT_NAME = "FreeIPTVUITests";
+SWIFT_VERSION = "5.0";
+DEVELOPMENT_TEAM = "48646DG599";
+CODE_SIGN_STYLE = "Automatic";
+MARKETING_VERSION = "1.1";
+CURRENT_PROJECT_VERSION = "14";
+ONLY_ACTIVE_ARCH = "YES";
+SUPPORTS_MACCATALYST = "NO";
+LD_RUNPATH_SEARCH_PATHS = ("$(inherited)","@executable_path/Frameworks");
+SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+ENABLE_USER_SCRIPT_SANDBOXING = "YES";
+GENERATE_INFOPLIST_FILE = "YES";
+IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+TEST_TARGET_NAME = "FreeIPTV";
+SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG";
+DEBUG_INFORMATION_FORMAT = "dwarf";
+ENABLE_TESTABILITY = "YES";
+};
+};
+77B0EF68509834AB08198A64 = {
+isa = "XCBuildConfiguration";
+name = "Release";
+buildSettings = {
+SDKROOT = "iphoneos";
+TARGETED_DEVICE_FAMILY = "1,2";
+PRODUCT_BUNDLE_IDENTIFIER = "com.erdinckarabatak.freeiptvplayers.uitests";
+PRODUCT_NAME = "FreeIPTVUITests";
+SWIFT_VERSION = "5.0";
+DEVELOPMENT_TEAM = "48646DG599";
+CODE_SIGN_STYLE = "Automatic";
+MARKETING_VERSION = "1.1";
+CURRENT_PROJECT_VERSION = "14";
+ONLY_ACTIVE_ARCH = "YES";
+SUPPORTS_MACCATALYST = "NO";
+LD_RUNPATH_SEARCH_PATHS = ("$(inherited)","@executable_path/Frameworks");
+SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+ENABLE_USER_SCRIPT_SANDBOXING = "YES";
+GENERATE_INFOPLIST_FILE = "YES";
+IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+TEST_TARGET_NAME = "FreeIPTV";
+SWIFT_OPTIMIZATION_LEVEL = "-O";
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+ENABLE_TESTABILITY = "NO";
+};
+};
+167A28502954C192B6B07CE4 = {
+isa = "XCConfigurationList";
+buildConfigurations = ("82F9AB967F3734621119B8AA","77B0EF68509834AB08198A64");
+defaultConfigurationIsVisible = 0;
+defaultConfigurationName = "Release";
+};
+9FDE8EEAF271765E0E69A526 = {
+isa = "PBXNativeTarget";
+buildConfigurationList = "167A28502954C192B6B07CE4";
+buildPhases = ("9546B75C23A95F294C850137","7A8BE5C6DDAE193FC3797A51","8B0B906D65B2D6D0C69308B3");
+buildRules = ();
+dependencies = ("BC5B8C536191D3013F81FD57");
+name = "FreeIPTVUITests";
+productName = "FreeIPTVUITests";
+productReference = "59C3643120B0CFCE8E3707D6";
+productType = "com.apple.product-type.bundle.ui-testing";
+};
+61F61347359F06DDF214C965 = {
+isa = "PBXFileReference";
+lastKnownFileType = "wrapper.xcframework";
+path = "Vendor/TVVLCKit/TVVLCKit-binary/TVVLCKit.xcframework";
+sourceTree = "<group>";
+};
+B62EE538FAE62E580B19AC16 = {
+isa = "PBXFileReference";
+lastKnownFileType = "text";
+path = "Vendor/TVVLCKit/TVVLCKit-binary/COPYING.txt";
+sourceTree = "<group>";
+};
+3E0E834CA20CC6AD7CE656A1 = {
+isa = "PBXFileReference";
+lastKnownFileType = "folder.assetcatalog";
+path = "Assets/TV.xcassets";
+sourceTree = "<group>";
+};
+B302A20E2C08AAC87C4CFE45 = {
+isa = "PBXBuildFile";
+fileRef = "175A69621C5AFB5A4531DD94";
+};
+C91C1FD9B1CD80BB39B04634 = {
+isa = "PBXBuildFile";
+fileRef = "A02CCE8474EB2891538F6B60";
+};
+E05A7DF0999333EABE6AF1A9 = {
+isa = "PBXBuildFile";
+fileRef = "AAFC95544C0461584E91BC85";
+};
+566DEF0DC1C0A8D6FA15C6C3 = {
+isa = "PBXBuildFile";
+fileRef = "A47D13ACFBBF9707925DC610";
+};
+6E115C7866B90D34C21CC41F = {
+isa = "PBXBuildFile";
+fileRef = "A8048883909C4060ABF2339F";
+};
+2198F5F7A57B4B4623A03349 = {
+isa = "PBXBuildFile";
+fileRef = "814E1B4B2B9E91A973AC714F";
+};
+A56948D4BD84D957963667ED = {
+isa = "PBXBuildFile";
+fileRef = "D0B013B8A69B65DA8A319679";
+};
+7D8012C112C96446ED53C9BD = {
+isa = "PBXBuildFile";
+fileRef = "B718F8CADCFD2A0A284249F1";
+};
+3FB8D488BE446EC54F953271 = {
+isa = "PBXBuildFile";
+fileRef = "33432AE9BE2C2AF4498B0EDC";
+};
+E6D8EE714966F201B52E1A04 = {
+isa = "PBXBuildFile";
+fileRef = "98257B7034596E8A311966EA";
+};
+0B8BFEEDB6B5C65B6B627840 = {
+isa = "PBXBuildFile";
+fileRef = "D03465DA8251A2BA3C30ABC9";
+};
+D5715C324835136930E01A3B = {
+isa = "PBXBuildFile";
+fileRef = "9606B93318165AA62CE947CC";
+};
+79AE70E32FB46E8FA040A46C = {
+isa = "PBXBuildFile";
+fileRef = "BD29AF0500514D11F2923869";
+};
+864DA22383F56FC8608816DF = {
+isa = "PBXBuildFile";
+fileRef = "AA9CF0940733D60328A13C8D";
+};
+5712C6DD56D340277ABA1EED = {
+isa = "PBXBuildFile";
+fileRef = "E089B7550AF7BC1BCEFFDAF5";
+};
+BF9AD66C52470EC18DA5CB32 = {
+isa = "PBXBuildFile";
+fileRef = "851DD92BF375A0F5C9CB3DAE";
+};
+035B571A78B8D62ED40ADA21 = {
+isa = "PBXBuildFile";
+fileRef = "2FA2968D1CA17FC68FEAF1AC";
+};
+EF5DAB63BDF18F28FFC67BDA = {
+isa = "PBXBuildFile";
+fileRef = "A9FC493F7C9FD99265904A68";
+};
+DE23E7D2AF7F999E932A67E6 = {
+isa = "PBXBuildFile";
+fileRef = "12AFBCE072CC643AD66F4434";
+};
+6AEE5472E042C8BD10B97F55 = {
+isa = "PBXBuildFile";
+fileRef = "F43555EC06713F9326FDB1D5";
+};
+85149735957AB73E480F07D6 = {
+isa = "PBXBuildFile";
+fileRef = "8D51DB54E3CC259281AB283F";
+};
+E308C9C4E9D92044CF27397A = {
+isa = "PBXSourcesBuildPhase";
+buildActionMask = 2147483647;
+files = ("B302A20E2C08AAC87C4CFE45","C91C1FD9B1CD80BB39B04634","E05A7DF0999333EABE6AF1A9","566DEF0DC1C0A8D6FA15C6C3","6E115C7866B90D34C21CC41F","2198F5F7A57B4B4623A03349","A56948D4BD84D957963667ED","7D8012C112C96446ED53C9BD","3FB8D488BE446EC54F953271","E6D8EE714966F201B52E1A04","0B8BFEEDB6B5C65B6B627840","D5715C324835136930E01A3B","79AE70E32FB46E8FA040A46C","864DA22383F56FC8608816DF","5712C6DD56D340277ABA1EED","BF9AD66C52470EC18DA5CB32","035B571A78B8D62ED40ADA21","EF5DAB63BDF18F28FFC67BDA","DE23E7D2AF7F999E932A67E6","6AEE5472E042C8BD10B97F55","85149735957AB73E480F07D6");
+runOnlyForDeploymentPostprocessing = 0;
+};
+2D3C7C661F831E6116FCCDC7 = {
+isa = "PBXBuildFile";
+fileRef = "61F61347359F06DDF214C965";
+};
+ED936958C565F8544F4F05E8 = {
+isa = "PBXFrameworksBuildPhase";
+buildActionMask = 2147483647;
+files = ("2D3C7C661F831E6116FCCDC7");
+runOnlyForDeploymentPostprocessing = 0;
+};
+97399E4AD1CD7833D036F41C = {
+isa = "PBXBuildFile";
+fileRef = "26B2A637F7DC4079D5AB78A5";
+};
+5CFE587CF337B2C4217B47F6 = {
+isa = "PBXBuildFile";
+fileRef = "593C0B51BC12A6264B9310F4";
+};
+50593726AEAC02FCC1E603C4 = {
+isa = "PBXBuildFile";
+fileRef = "F6BFFCEEC922B5AF4E305BF6";
+};
+0300D433F73697537698690C = {
+isa = "PBXBuildFile";
+fileRef = "60B0BDCB1CC4C78D7B8D8D6B";
+};
+2BEEFC0E549D50A169EC8C90 = {
+isa = "PBXBuildFile";
+fileRef = "707905E8D159D255497C31F8";
+};
+A42C9166386299951CFCCCEC = {
+isa = "PBXBuildFile";
+fileRef = "B62EE538FAE62E580B19AC16";
+};
+46A8491A19D1BFA48F5AE3B6 = {
+isa = "PBXBuildFile";
+fileRef = "3E0E834CA20CC6AD7CE656A1";
+};
+4A74006B0F7793BFF27C5D9F = {
+isa = "PBXResourcesBuildPhase";
+buildActionMask = 2147483647;
+files = ("97399E4AD1CD7833D036F41C","5CFE587CF337B2C4217B47F6","50593726AEAC02FCC1E603C4","0300D433F73697537698690C","2BEEFC0E549D50A169EC8C90","A42C9166386299951CFCCCEC","46A8491A19D1BFA48F5AE3B6");
+runOnlyForDeploymentPostprocessing = 0;
+};
+26F378422F801851DA16A472 = {
+isa = "PBXBuildFile";
+fileRef = "61F61347359F06DDF214C965";
+settings = {
+ATTRIBUTES = ("CodeSignOnCopy","RemoveHeadersOnCopy");
+};
+};
+B8A0EA37BEFC63001D80083F = {
+isa = "PBXCopyFilesBuildPhase";
+buildActionMask = 2147483647;
+dstPath = "";
+dstSubfolderSpec = 10;
+files = ("26F378422F801851DA16A472");
+name = "Embed Frameworks";
+runOnlyForDeploymentPostprocessing = 0;
+};
+CE761869B55ACE022077AD38 = {
+isa = "PBXFileReference";
+explicitFileType = "wrapper.application";
+path = "FreeIPTVTV.app";
+sourceTree = "BUILT_PRODUCTS_DIR";
+};
+7C8DB41FE290567FD9F92B65 = {
+isa = "XCBuildConfiguration";
+name = "Debug";
+buildSettings = {
+SDKROOT = "appletvos";
+TARGETED_DEVICE_FAMILY = "3";
+PRODUCT_BUNDLE_IDENTIFIER = "com.erdinckarabatak.freeiptvplayers";
+PRODUCT_NAME = "FreeIPTVTV";
+SWIFT_VERSION = "5.0";
+DEVELOPMENT_TEAM = "48646DG599";
+CODE_SIGN_STYLE = "Automatic";
+MARKETING_VERSION = "1.1";
+CURRENT_PROJECT_VERSION = "6";
+ONLY_ACTIVE_ARCH = "YES";
+INFOPLIST_FILE = "TV.plist";
+ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+SUPPORTS_MACCATALYST = "NO";
+LD_RUNPATH_SEARCH_PATHS = ("$(inherited)","@executable_path/Frameworks");
+SUPPORTED_PLATFORMS = "appletvos appletvsimulator";
+ENABLE_USER_SCRIPT_SANDBOXING = "YES";
+GENERATE_INFOPLIST_FILE = "NO";
+TVOS_DEPLOYMENT_TARGET = "17.0";
+SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG";
+DEBUG_INFORMATION_FORMAT = "dwarf";
+ENABLE_TESTABILITY = "YES";
+};
+};
+941A0B2346BBDE4B1BAEA343 = {
+isa = "XCBuildConfiguration";
+name = "Release";
+buildSettings = {
+SDKROOT = "appletvos";
+TARGETED_DEVICE_FAMILY = "3";
+PRODUCT_BUNDLE_IDENTIFIER = "com.erdinckarabatak.freeiptvplayers";
+PRODUCT_NAME = "FreeIPTVTV";
+SWIFT_VERSION = "5.0";
+DEVELOPMENT_TEAM = "48646DG599";
+CODE_SIGN_STYLE = "Automatic";
+MARKETING_VERSION = "1.1";
+CURRENT_PROJECT_VERSION = "6";
+ONLY_ACTIVE_ARCH = "YES";
+INFOPLIST_FILE = "TV.plist";
+ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+SUPPORTS_MACCATALYST = "NO";
+LD_RUNPATH_SEARCH_PATHS = ("$(inherited)","@executable_path/Frameworks");
+SUPPORTED_PLATFORMS = "appletvos appletvsimulator";
+ENABLE_USER_SCRIPT_SANDBOXING = "YES";
+GENERATE_INFOPLIST_FILE = "NO";
+TVOS_DEPLOYMENT_TARGET = "17.0";
+SWIFT_OPTIMIZATION_LEVEL = "-O";
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+ENABLE_TESTABILITY = "NO";
+};
+};
+D84225013747795351B6BCC6 = {
+isa = "XCConfigurationList";
+buildConfigurations = ("7C8DB41FE290567FD9F92B65","941A0B2346BBDE4B1BAEA343");
+defaultConfigurationIsVisible = 0;
+defaultConfigurationName = "Release";
+};
+5124C811E8D8FE340F3345F2 = {
+isa = "PBXNativeTarget";
+buildConfigurationList = "D84225013747795351B6BCC6";
+buildPhases = ("E308C9C4E9D92044CF27397A","ED936958C565F8544F4F05E8","4A74006B0F7793BFF27C5D9F","B8A0EA37BEFC63001D80083F");
+buildRules = ();
+dependencies = ();
+name = "FreeIPTVTV";
+productName = "FreeIPTVTV";
+productReference = "CE761869B55ACE022077AD38";
+productType = "com.apple.product-type.application";
+};
+762B0E601E6F5A3F056E7E85 = {
+isa = "PBXFileReference";
+explicitFileType = "wrapper.cfbundle";
+path = "FreeIPTVTVUITests.xctest";
+sourceTree = "BUILT_PRODUCTS_DIR";
+};
+3427B2B41540092FF9B389C3 = {
+isa = "PBXContainerItemProxy";
+containerPortal = "98F54143AB4E86B28C3AFEE0";
+proxyType = 1;
+remoteGlobalIDString = "5124C811E8D8FE340F3345F2";
+remoteInfo = "FreeIPTVTV";
+};
+9ED8103944ED1B3285D051C1 = {
+isa = "PBXTargetDependency";
+target = "5124C811E8D8FE340F3345F2";
+targetProxy = "3427B2B41540092FF9B389C3";
+};
+58658A40EC51109CE31F67B1 = {
+isa = "PBXBuildFile";
+fileRef = "8BEC58D3F4F6B90F253766E2";
+};
+EEC6A3FE2464A28A24F527F1 = {
+isa = "PBXSourcesBuildPhase";
+buildActionMask = 2147483647;
+files = ("58658A40EC51109CE31F67B1");
+runOnlyForDeploymentPostprocessing = 0;
+};
+8D475825AFF25844B606B550 = {
+isa = "PBXFrameworksBuildPhase";
+buildActionMask = 2147483647;
+files = ();
+runOnlyForDeploymentPostprocessing = 0;
+};
+6C6E7AC8B42F70180C332812 = {
+isa = "PBXResourcesBuildPhase";
+buildActionMask = 2147483647;
+files = ();
+runOnlyForDeploymentPostprocessing = 0;
+};
+BE9883731C2CDC9B19095E66 = {
+isa = "XCBuildConfiguration";
+name = "Debug";
+buildSettings = {
+SDKROOT = "appletvos";
+TARGETED_DEVICE_FAMILY = "3";
+PRODUCT_BUNDLE_IDENTIFIER = "com.erdinckarabatak.freeiptvplayers.uitests";
+PRODUCT_NAME = "FreeIPTVTVUITests";
+SWIFT_VERSION = "5.0";
+DEVELOPMENT_TEAM = "48646DG599";
+CODE_SIGN_STYLE = "Automatic";
+MARKETING_VERSION = "1.1";
+CURRENT_PROJECT_VERSION = "6";
+ONLY_ACTIVE_ARCH = "YES";
+SUPPORTS_MACCATALYST = "NO";
+LD_RUNPATH_SEARCH_PATHS = ("$(inherited)","@executable_path/Frameworks");
+SUPPORTED_PLATFORMS = "appletvos appletvsimulator";
+ENABLE_USER_SCRIPT_SANDBOXING = "YES";
+GENERATE_INFOPLIST_FILE = "YES";
+TVOS_DEPLOYMENT_TARGET = "17.0";
+TEST_TARGET_NAME = "FreeIPTVTV";
+SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG";
+DEBUG_INFORMATION_FORMAT = "dwarf";
+ENABLE_TESTABILITY = "YES";
+};
+};
+C48BBD82EEEED9873933935F = {
+isa = "XCBuildConfiguration";
+name = "Release";
+buildSettings = {
+SDKROOT = "appletvos";
+TARGETED_DEVICE_FAMILY = "3";
+PRODUCT_BUNDLE_IDENTIFIER = "com.erdinckarabatak.freeiptvplayers.uitests";
+PRODUCT_NAME = "FreeIPTVTVUITests";
+SWIFT_VERSION = "5.0";
+DEVELOPMENT_TEAM = "48646DG599";
+CODE_SIGN_STYLE = "Automatic";
+MARKETING_VERSION = "1.1";
+CURRENT_PROJECT_VERSION = "6";
+ONLY_ACTIVE_ARCH = "YES";
+SUPPORTS_MACCATALYST = "NO";
+LD_RUNPATH_SEARCH_PATHS = ("$(inherited)","@executable_path/Frameworks");
+SUPPORTED_PLATFORMS = "appletvos appletvsimulator";
+ENABLE_USER_SCRIPT_SANDBOXING = "YES";
+GENERATE_INFOPLIST_FILE = "YES";
+TVOS_DEPLOYMENT_TARGET = "17.0";
+TEST_TARGET_NAME = "FreeIPTVTV";
+SWIFT_OPTIMIZATION_LEVEL = "-O";
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+ENABLE_TESTABILITY = "NO";
+};
+};
+E597EB8824E90DD2617B9E3F = {
+isa = "XCConfigurationList";
+buildConfigurations = ("BE9883731C2CDC9B19095E66","C48BBD82EEEED9873933935F");
+defaultConfigurationIsVisible = 0;
+defaultConfigurationName = "Release";
+};
+26A8E997E6BF30412D9409C2 = {
+isa = "PBXNativeTarget";
+buildConfigurationList = "E597EB8824E90DD2617B9E3F";
+buildPhases = ("EEC6A3FE2464A28A24F527F1","8D475825AFF25844B606B550","6C6E7AC8B42F70180C332812");
+buildRules = ();
+dependencies = ("9ED8103944ED1B3285D051C1");
+name = "FreeIPTVTVUITests";
+productName = "FreeIPTVTVUITests";
+productReference = "762B0E601E6F5A3F056E7E85";
+productType = "com.apple.product-type.bundle.ui-testing";
+};
+B7FCC1E40D7212F4E2846BDF = {
+isa = "PBXGroup";
+children = ("A0D4BED7B821DD2A6C15314B","59C3643120B0CFCE8E3707D6","CE761869B55ACE022077AD38","762B0E601E6F5A3F056E7E85");
+name = "Products";
+sourceTree = "<group>";
+};
+DC76E9F0C0006E8F919E0C51 = {
+isa = "PBXGroup";
+children = ("175A69621C5AFB5A4531DD94","A02CCE8474EB2891538F6B60","AAFC95544C0461584E91BC85","A47D13ACFBBF9707925DC610","A8048883909C4060ABF2339F","814E1B4B2B9E91A973AC714F","D0B013B8A69B65DA8A319679","B718F8CADCFD2A0A284249F1","33432AE9BE2C2AF4498B0EDC","98257B7034596E8A311966EA","D03465DA8251A2BA3C30ABC9","9606B93318165AA62CE947CC","BD29AF0500514D11F2923869","AA9CF0940733D60328A13C8D","E089B7550AF7BC1BCEFFDAF5","851DD92BF375A0F5C9CB3DAE","2FA2968D1CA17FC68FEAF1AC","A9FC493F7C9FD99265904A68","12AFBCE072CC643AD66F4434","F43555EC06713F9326FDB1D5","8D51DB54E3CC259281AB283F","26B2A637F7DC4079D5AB78A5","593C0B51BC12A6264B9310F4","F6BFFCEEC922B5AF4E305BF6","60B0BDCB1CC4C78D7B8D8D6B","707905E8D159D255497C31F8","D7D8DFE604E0EB5B9646B4F9","BA05CC710D8EAFCD592002A6","AEF99ECB4E823C2773E56FCB","8BEC58D3F4F6B90F253766E2","61F61347359F06DDF214C965","B62EE538FAE62E580B19AC16","3E0E834CA20CC6AD7CE656A1","B7FCC1E40D7212F4E2846BDF");
+sourceTree = "<group>";
+};
+9D52386380C8CA36F11A7DE3 = {
+isa = "XCBuildConfiguration";
+name = "Debug";
+buildSettings = {
+CLANG_ENABLE_MODULES = "YES";
+CLANG_ENABLE_OBJC_ARC = "YES";
+SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG";
+DEBUG_INFORMATION_FORMAT = "dwarf";
+ENABLE_TESTABILITY = "YES";
+};
+};
+6EC7A446DE501DE434709D99 = {
+isa = "XCBuildConfiguration";
+name = "Release";
+buildSettings = {
+CLANG_ENABLE_MODULES = "YES";
+CLANG_ENABLE_OBJC_ARC = "YES";
+SWIFT_OPTIMIZATION_LEVEL = "-O";
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+ENABLE_TESTABILITY = "NO";
+};
+};
+9FC670713C068DEFCDDAA0D5 = {
+isa = "XCConfigurationList";
+buildConfigurations = ("9D52386380C8CA36F11A7DE3","6EC7A446DE501DE434709D99");
+defaultConfigurationIsVisible = 0;
+defaultConfigurationName = "Release";
+};
+98F54143AB4E86B28C3AFEE0 = {
+isa = "PBXProject";
+attributes = {
+LastUpgradeCheck = "1600";
+};
+buildConfigurationList = "9FC670713C068DEFCDDAA0D5";
+compatibilityVersion = "Xcode 14.0";
+developmentRegion = "tr";
+knownRegions = ("tr","en","Base");
+mainGroup = "DC76E9F0C0006E8F919E0C51";
+productRefGroup = "B7FCC1E40D7212F4E2846BDF";
+projectDirPath = "";
+projectRoot = "";
+targets = ("A105CB39BB250F16966AB271","9FDE8EEAF271765E0E69A526","5124C811E8D8FE340F3345F2","26A8E997E6BF30412D9409C2");
+};
+};
+rootObject = "98F54143AB4E86B28C3AFEE0";
+}

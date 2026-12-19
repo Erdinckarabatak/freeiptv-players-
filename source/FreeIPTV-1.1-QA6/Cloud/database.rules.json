@@ -1,0 +1,66 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "vaults": {
+      "$uid": {
+        ".read": "(auth != null && auth.uid === $uid && auth.token.email_verified === true) || (auth != null && root.child('links').child($uid).child(auth.uid).child('active').val() === true)",
+        ".write": "(auth != null && auth.uid === $uid && auth.token.email_verified === true) || (newData.exists() && (auth != null && root.child('links').child($uid).child(auth.uid).child('active').val() === true))",
+        ".validate": "newData.hasChildren(['v','id','box']) && newData.child('v').val() === 1 && newData.child('id').isString() && newData.child('id').val().length === 36 && newData.child('box').isString() && newData.child('box').val().length > 40 && newData.child('box').val().length < 10485761",
+        "v": {
+          ".validate": "newData.isNumber()"
+        },
+        "id": {
+          ".validate": "newData.isString()"
+        },
+        "box": {
+          ".validate": "newData.isString()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "links": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid && auth.token.email_verified === true",
+        ".write": "auth != null && auth.uid === $uid && auth.token.email_verified === true",
+        "$device": {
+          ".read": "auth != null && auth.uid === $device",
+          ".write": "auth != null && auth.uid === $device && !newData.exists()",
+          ".validate": "newData.hasChildren(['active','label']) && newData.child('active').val() === true && newData.child('label').isString() && newData.child('label').val().length <= 64",
+          "active": {
+            ".validate": true
+          },
+          "label": {
+            ".validate": true
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "pair": {
+      "$code": {
+        ".read": "auth != null && (data.child('device').val() === auth.uid || auth.token.email_verified === true) && data.child('expires').val() > now",
+        ".write": "auth != null && ((!data.exists() && newData.child('device').val() === auth.uid && newData.child('expires').val() > now && newData.child('expires').val() <= now + 330000 && !newData.hasChild('box')) || (!newData.exists() && data.child('device').val() === auth.uid) || (auth.token.email_verified === true && data.child('expires').val() > now && !data.hasChild('box') && newData.child('owner').val() === auth.uid && newData.child('device').val() === data.child('device').val() && newData.child('expires').val() === data.child('expires').val() && newData.hasChild('box')))",
+        "device": {
+          ".validate": "newData.isString()"
+        },
+        "expires": {
+          ".validate": "newData.isNumber()"
+        },
+        "box": {
+          ".validate": "newData.isString() && newData.val().length <= 1024"
+        },
+        "owner": {
+          ".validate": "newData.isString()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}

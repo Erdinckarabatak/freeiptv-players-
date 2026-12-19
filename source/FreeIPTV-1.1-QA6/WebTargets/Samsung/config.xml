@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="https://freeiptv.local/player" version="1.0.4" viewmodes="maximized">
+  <tizen:application id="FreTvPlay1.Freeiptv" package="FreTvPlay1" required_version="2.3"/>
+  <content src="index.html"/>
+  <icon src="icon.png"/>
+  <name>Freeiptv</name>
+  <access origin="*" subdomains="true"/>
+  <feature name="http://tizen.org/feature/screen.size.all"/>
+  <tizen:privilege name="http://tizen.org/privilege/internet"/>
+  <tizen:profile name="tv-samsung"/>
+  <tizen:setting screen-orientation="landscape"/>
+</widget>
