@@ -132,17 +132,17 @@
       <img src="../icon.svg" width="84" height="84" alt="">
       <div>
         <h1>Free IPTV Player</h1>
-        <p class="version">Ücretsiz · Android · <span id="version">v82.0</span></p>
+        <p class="version">Ücretsiz · Android · <span id="version">v84.0</span></p>
       </div>
     </header>
     <p class="intro">Kendi IPTV listenle canlı TV, film ve dizi izle. Uygulamaya kanal veya abonelik dahil değildir.</p>
     <nav class="downloads" aria-label="Cihazına uygun APK’yı indir">
-      <a class="download mobile" id="phone" href="https://github.com/Erdinckarabatak/freeiptv-players-/releases/download/v82/FreeIPTV-Telefon-v82.apk">
+      <a class="download mobile" id="phone" href="https://github.com/Erdinckarabatak/freeiptv-players-/releases/download/v84/FreeIPTV-Telefon-v84.apk">
         <span class="device" aria-hidden="true"><i></i></span>
         <span>Android telefon ve tablet<small>APK’yı indir</small></span>
         <span class="arrow" aria-hidden="true"></span>
       </a>
-      <a class="download tv" id="tv" href="https://github.com/Erdinckarabatak/freeiptv-players-/releases/download/v82/FreeIPTV-TV-v82.apk">
+      <a class="download tv" id="tv" href="https://github.com/Erdinckarabatak/freeiptv-players-/releases/download/v84/FreeIPTV-TV-v84.apk">
         <span class="device" aria-hidden="true"><i></i></span>
         <span>Android TV ve TV Box<small>APK’yı indir</small></span>
         <span class="arrow" aria-hidden="true"></span>
@@ -152,7 +152,7 @@
       <h2>Nasıl kurulur?</h2>
       <ol>
         <li><span>Bu sayfayı kurulum yapacağın cihazda aç ve cihazına uygun dosyayı indir.</span></li>
-        <li><span>İndirdiğin APK’yı aç. <strong>Yükle</strong> veya <strong>Güncelle</strong> seçeneğine bas.</span></li>
+        <li><span>APK’yı aç. FreeIPTV zaten kuruluysa uygulamayı kaldırmadan <strong>Güncelle</strong> seçeneğine bas. İlk kurulumda <strong>Yükle</strong> seçeneğini kullan.</span></li>
         <li><span>TV’de <strong>QR ile ekle</strong> seçeneğine basıp ekrandaki kodu telefonunla okut. Telefonda veya TV’de bilgilerini doğrudan girmek için <strong>Elle ekle</strong> seçeneğini kullan.</span></li>
       </ol>
       <details>
@@ -162,12 +162,21 @@
       </details>
       <details>
         <summary>Eski sürüm güncellemeyi bulamıyor mu?</summary>
-        <p>v72 ve v73 eski güncelleme adresini kullanıyor. Uygulamayı silmeden yukarıdaki uygun APK’yı bir kez kur. Sonraki sürümler için Ayarlar’da <strong>Güncelleme Kontrol Et (OTA)</strong> satırını aç.</p>
+        <p><strong>Ayarlar → Sistem → Uygulama güncellemesi</strong> satırından kontrol et. Güncelleme görünmezse bu sayfadaki telefon veya TV paketini indir. Yedeklerini sakla. Android güvenlik uyarısı verirse kurulumu durdur.</p>
       </details>
     </section>
     <section>
       <h2>Son güncellemelerde neler değişti?</h2>
       <div class="features">
+        <article>
+          <h3>Güncellemeler en üstte</h3>
+          <p><strong>Ayarlar → Sistem</strong> bölümünde ilk satır artık <strong>Uygulama güncellemesi</strong>. Yeni sürümü hemen aramak için <strong>Kontrol et</strong> seçeneğine bas. Sürüm bildirimleri bir alt satırda.</p>
+        </article>
+        <article>
+          <h3>Listelerini diğer cihazına getir</h3>
+          <p>Hesap isteğe bağlı. Listelerinin olduğu cihazda <strong>Ayarlar → Tümü → FreeIPTV hesabı</strong> bölümünden hesap oluştur. E-postanı doğrula ve giriş yap. <strong>Eşitlendi</strong> yazısını görünce ikinci cihazda aynı hesapla giriş yap.</p>
+          <p>Listeler ve kayıtlı IPTV giriş bilgileri şifrelenerek eşitlenir. Önce yedek al. Mevcut bir hesapta buluttaki kopya açılır. Ayrı bir hesap parolası kullan ve güvenli bir yerde sakla.</p>
+        </article>
         <article>
           <h3>Yeni sürüm ve özellik duyuruları</h3>
           <p><strong>Ayarlar → Sistem → Sürüm bildirimleri</strong> seçeneğini aç. Uygulama GitHub’daki genel duyuruları ve cihazına özel haberleri belirli aralıklarla kontrol eder. Android izin isterse bildirimlere izin ver.</p>
@@ -222,7 +231,7 @@
         </article>
         <article>
           <h3>Güncelleme bildirimi</h3>
-          <p>Uygulama çalışırken altı saatte bir GitHub’ı kontrol eder. <strong>Ayarlar → Sistem</strong> bölümünden kotasız bağlantıda <strong>Otomatik indir</strong> seçeneğini açabilir veya <strong>Kontrol</strong> ile elle bakabilirsin. Kurulumu Android’de sen onaylarsın.</p>
+          <p>Uygulama çalışırken altı saatte bir GitHub’ı kontrol eder. <strong>Ayarlar → Sistem</strong> bölümünden kotasız bağlantıda <strong>Otomatik indir</strong> seçeneğini açabilir veya <strong>Kontrol et</strong> ile elle bakabilirsin. Kurulumu Android’de sen onaylarsın.</p>
         </article>
       </div>
     </section>
@@ -238,7 +247,7 @@
       if (!response.ok) return;
       const release = await response.json();
       const tag = release.tag_name;
-      if (release.draft || release.prerelease || !/^v[0-9]+$/.test(tag) || Number(tag.slice(1)) <= 82) return;
+      if (release.draft || release.prerelease || !/^v[0-9]+$/.test(tag) || Number(tag.slice(1)) <= 84) return;
       const base = 'https://github.com/' + repository + '/releases/download/' + tag + '/';
       const download = label => release.assets.find(asset =>
         asset.name === 'FreeIPTV-' + label + '-' + tag + '.apk' &&
