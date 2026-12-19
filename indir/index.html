@@ -132,17 +132,17 @@
       <img src="../icon.svg" width="84" height="84" alt="">
       <div>
         <h1>Free IPTV Player</h1>
-        <p class="version">Ücretsiz · Android · <span id="version">v84.0</span></p>
+        <p class="version">Ücretsiz · Android · <span id="version">v85.0</span></p>
       </div>
     </header>
     <p class="intro">Kendi IPTV listenle canlı TV, film ve dizi izle. Uygulamaya kanal veya abonelik dahil değildir.</p>
     <nav class="downloads" aria-label="Cihazına uygun APK’yı indir">
-      <a class="download mobile" id="phone" href="https://github.com/Erdinckarabatak/freeiptv-players-/releases/download/v84/FreeIPTV-Telefon-v84.apk">
+      <a class="download mobile" id="phone" href="https://github.com/Erdinckarabatak/freeiptv-players-/releases/download/v85/FreeIPTV-Telefon-v85.apk">
         <span class="device" aria-hidden="true"><i></i></span>
         <span>Android telefon ve tablet<small>APK’yı indir</small></span>
         <span class="arrow" aria-hidden="true"></span>
       </a>
-      <a class="download tv" id="tv" href="https://github.com/Erdinckarabatak/freeiptv-players-/releases/download/v84/FreeIPTV-TV-v84.apk">
+      <a class="download tv" id="tv" href="https://github.com/Erdinckarabatak/freeiptv-players-/releases/download/v85/FreeIPTV-TV-v85.apk">
         <span class="device" aria-hidden="true"><i></i></span>
         <span>Android TV ve TV Box<small>APK’yı indir</small></span>
         <span class="arrow" aria-hidden="true"></span>
@@ -168,6 +168,14 @@
     <section>
       <h2>Son güncellemelerde neler değişti?</h2>
       <div class="features">
+        <article>
+          <h3>Giriş ve eşitleme ayrı adımlar</h3>
+          <p>Doğrulanmış hesabınla giriş yaptığında oturumun önce cihazda kaydedilir. Listenin aktarımı gecikirse tekrar parola girmeden <strong>Şimdi eşitle</strong> seçeneğini kullanabilirsin.</p>
+        </article>
+        <article>
+          <h3>Büyük listeler için yeni seçenek</h3>
+          <p>Liste boyutu sınırı aşarsa <strong>Kanal görselleri olmadan eşitle</strong> seçeneğini kullanabilirsin. Bu seçenek kanal görsellerini kaynak cihazda tutar. İkinci cihazda giriş yapmadan önce <strong>Eşitlendi</strong> yazısını bekle.</p>
+        </article>
         <article>
           <h3>Güncellemeler en üstte</h3>
           <p><strong>Ayarlar → Sistem</strong> bölümünde ilk satır artık <strong>Uygulama güncellemesi</strong>. Yeni sürümü hemen aramak için <strong>Kontrol et</strong> seçeneğine bas. Sürüm bildirimleri bir alt satırda.</p>
@@ -247,7 +255,7 @@
       if (!response.ok) return;
       const release = await response.json();
       const tag = release.tag_name;
-      if (release.draft || release.prerelease || !/^v[0-9]+$/.test(tag) || Number(tag.slice(1)) <= 84) return;
+      if (release.draft || release.prerelease || !/^v[0-9]+$/.test(tag) || Number(tag.slice(1)) <= 85) return;
       const base = 'https://github.com/' + repository + '/releases/download/' + tag + '/';
       const download = label => release.assets.find(asset =>
         asset.name === 'FreeIPTV-' + label + '-' + tag + '.apk' &&
