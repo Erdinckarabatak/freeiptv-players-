@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0e17">
+  <title>Free IPTV Player | Android ve TV için indir</title>
+  <meta name="description" content="Android telefon, tablet, Android TV ve TV Box için Free IPTV Player. Cihazına uygun APK’yı indir, kurulum adımlarına ve yeniliklere göz at.">
+  <meta property="og:title" content="Free IPTV Player">
+  <meta property="og:description" content="Android telefon, tablet ve TV için indirme bağlantıları, kurulum ve yenilikler.">
+  <meta property="og:image" content="https://erdinckarabatak.github.io/freeiptv-players-/icon-512.png">
+  <meta property="og:url" content="https://erdinckarabatak.github.io/freeiptv-players-/indir/">
+  <link rel="icon" href="../icon.svg">
+  <style>
+    :root {
+      color-scheme: dark;
+      --text: #f6f7ff;
+      --secondary: #bac1d6;
+      --line: #2c3145;
+      --gold: #ffda81;
+      --blue: #a9caff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: radial-gradient(ellipse at 22% 0, #1e294b 0, transparent 52%),
+                  radial-gradient(ellipse at 90% 8%, #271e44 0, transparent 45%), #0c0e17;
+      background-size: 100% 540px;
+      background-repeat: no-repeat;
+    }
+    main { width: min(100% - 40px, 850px); margin: 0 auto; padding: 54px 0 32px; }
+    header { display: flex; align-items: center; gap: 20px; }
+    header img { width: 84px; height: 84px; border-radius: 23%; box-shadow: 0 8px 22px #0003; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(23px, 5vw, 40px); line-height: 1.2; letter-spacing: -.045em; }
+    .version { color: var(--gold); font-size: 15px; font-weight: 650; margin-top: 4px; }
+    .intro { color: #d2d8e9; margin: 20px 0 24px; }
+    .downloads, .features { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .download {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+      min-height: 90px;
+      padding: 17px 24px;
+      border-radius: 18px;
+      text-decoration: none;
+      font-weight: 730;
+      font-size: 18px;
+      line-height: 1.4;
+      letter-spacing: -.02em;
+      background: linear-gradient(115deg, #c8e4ff, #91bcff);
+      color: #0d1b34;
+    }
+    .download small { display: block; font-size: 14px; font-weight: 550; letter-spacing: 0; margin-top: 2px; }
+    .download.tv { color: #1c1239; background: linear-gradient(115deg, #e1d6ff, #c3acff); }
+    .device { display: grid; width: 36px; flex: none; place-items: center; }
+    .device i, .arrow { position: relative; display: block; }
+    .device i { border: 2px solid; }
+    .device i::after, .arrow::before, .arrow::after { content: ""; position: absolute; }
+    .mobile i { width: 20px; height: 32px; border-radius: 5px; }
+    .mobile i::after { bottom: 3px; left: 5px; width: 6px; border-top: 2px solid; }
+    .tv i { width: 33px; height: 23px; border-radius: 4px; margin-bottom: 5px; }
+    .tv i::after { bottom: -7px; left: 6px; width: 17px; border-top: 2px solid; }
+    .arrow { margin-left: auto; width: 21px; height: 23px; border-bottom: 2px solid; flex: none; }
+    .arrow::before { height: 15px; top: 0; left: 9px; border-left: 2px solid; }
+    .arrow::after { width: 9px; height: 9px; border-right: 2px solid; border-bottom: 2px solid; top: 4px; left: 4.5px; transform: rotate(45deg); }
+    a:focus, summary:focus { outline: 3px solid var(--gold); outline-offset: 5px; }
+    a:hover { filter: brightness(1.1); }
+    h2 { font-size: 24px; line-height: 1.3; letter-spacing: -.03em; margin-bottom: 16px; }
+    .setup {
+      background: #191e30;
+      border: 1px solid #323954;
+      padding: 24px 26px;
+      border-radius: 18px;
+      margin: 20px 0 34px;
+    }
+    ol { list-style: none; padding: 0; margin: 0; counter-reset: steps; }
+    li { display: flex; color: #d7dcee; gap: 13px; counter-increment: steps; }
+    li + li { margin-top: 13px; }
+    li::before {
+      content: counter(steps);
+      font-size: 14px;
+      font-weight: 700;
+      background: #303b59;
+      color: #cce0ff;
+      flex: none;
+      height: 25px;
+      width: 25px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 25px;
+    }
+    strong { font-weight: 650; color: var(--text); }
+    details { border-top: 1px solid #373d54; margin-top: 18px; padding-top: 14px; }
+    summary { cursor: pointer; color: var(--blue); font-weight: 600; }
+    details p { margin-top: 9px; color: #d7dcee; }
+    .features { gap: 0 36px; }
+    article { padding: 16px 0 20px; border-top: 1px solid var(--line); }
+    h3 { font-size: 17px; line-height: 1.4; margin-bottom: 6px; }
+    article p { color: var(--secondary); }
+    footer { padding-top: 20px; border-top: 1px solid var(--line); font-size: 15px; }
+    footer a { color: var(--blue); text-underline-offset: 4px; }
+    @media (max-width: 700px) {
+      main { width: calc(100% - 36px); padding-top: 28px; }
+      .downloads, .features { grid-template-columns: 1fr; }
+      .downloads { gap: 12px; }
+      header { gap: 14px; }
+      header img { width: 62px; height: 62px; }
+      .intro { margin: 16px 0 20px; }
+      .download { gap: 12px; min-height: 76px; padding: 14px 18px; font-size: 17px; }
+      .setup { padding: 20px 17px; margin-bottom: 26px; }
+      li { gap: 10px; }
+      h2 { font-size: 22px; }
+    }
+    @media (max-width: 359px) {
+      .download { font-size: 16px; padding: 13px; gap: 9px; }
+      header img { width: 46px; height: 46px; }
+      .setup { padding: 16px 13px; }
+    }
+    @media (min-width: 1500px) {
+      main { width: 1020px; }
+      body, .download, h3 { font-size: 21px; }
+      .download small, .version, footer { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="../icon.svg" width="84" height="84" alt="">
+      <div>
+        <h1>Free IPTV Player</h1>
+        <p class="version">Ücretsiz · Android · <span id="version">v107.0</span></p>
+      </div>
+    </header>
+    <p class="intro">Kendi IPTV listenle canlı TV, film ve dizi izle. Uygulamaya kanal veya abonelik dahil değildir.</p>
+    <nav class="downloads" aria-label="Cihazına uygun APK’yı indir">
+      <a class="download mobile" id="phone" href="https://github.com/Erdinckarabatak/freeiptv-players-/releases/download/v107/FreeIPTV-Telefon-v107.apk">
+        <span class="device" aria-hidden="true"><i></i></span>
+        <span>Android telefon ve tablet<small>APK’yı indir</small></span>
+        <span class="arrow" aria-hidden="true"></span>
+      </a>
+      <a class="download tv" id="tv" href="https://github.com/Erdinckarabatak/freeiptv-players-/releases/download/v107/FreeIPTV-TV-v107.apk">
+        <span class="device" aria-hidden="true"><i></i></span>
+        <span>Android TV ve TV Box<small>APK’yı indir</small></span>
+        <span class="arrow" aria-hidden="true"></span>
+      </a>
+    </nav>
+    <section class="setup">
+      <h2>Nasıl kurulur?</h2>
+      <ol>
+        <li><span>Bu sayfayı kurulum yapacağın cihazda aç ve cihazına uygun dosyayı indir.</span></li>
+        <li><span>APK’yı aç. FreeIPTV zaten kuruluysa uygulamayı kaldırmadan <strong>Güncelle</strong> seçeneğine bas. İlk kurulumda <strong>Yükle</strong> seçeneğini kullan.</span></li>
+        <li><span>TV’de <strong>QR ile ekle</strong> seçeneğine basıp ekrandaki kodu telefonunla okut. Telefonda veya TV’de bilgilerini doğrudan girmek için <strong>Elle ekle</strong> seçeneğini kullan.</span></li>
+      </ol>
+      <details>
+        <summary>TV’de tarayıcı yoksa nasıl kurarım?</summary>
+        <p>Android TV veya Google TV kullanıyorsan TV APK’sını bilgisayarına indir. Dosyayı USB belleğe kopyala. Belleği televizyona veya TV Box’a takıp dosya yöneticisinden APK’yı aç.</p>
+        <p>Samsung Tizen ve LG webOS televizyonlarda bu APK için harici bir Android TV Box gerekir.</p>
+      </details>
+      <details>
+        <summary>Eski sürüm güncellemeyi bulamıyor mu?</summary>
+        <p><strong>Ayarlar → Sistem → Uygulama güncellemesi</strong> satırından kontrol et. Güncelleme görünmezse bu sayfadaki telefon veya TV paketini indir. Yedeklerini sakla. Android güvenlik uyarısı verirse kurulumu durdur.</p>
+      </details>
+    </section>
+    <section>
+      <h2>Son güncellemelerde neler değişti?</h2>
+      <div class="features">
+        <article>
+          <h3>Giriş ve eşitleme ayrı adımlar</h3>
+          <p>Doğrulanmış hesabınla giriş yaptığında oturumun önce cihazda kaydedilir. Listenin aktarımı gecikirse tekrar parola girmeden <strong>Şimdi eşitle</strong> seçeneğini kullanabilirsin.</p>
+        </article>
+        <article>
+          <h3>Büyük listeler için yeni seçenek</h3>
+          <p>Liste boyutu sınırı aşarsa <strong>Kanal görselleri olmadan eşitle</strong> seçeneğini kullanabilirsin. Bu seçenek kanal görsellerini kaynak cihazda tutar. İkinci cihazda giriş yapmadan önce <strong>Eşitlendi</strong> yazısını bekle.</p>
+        </article>
+        <article>
+          <h3>Güncellemeler en üstte</h3>
+          <p><strong>Ayarlar → Sistem</strong> bölümünde ilk satır artık <strong>Uygulama güncellemesi</strong>. Yeni sürümü hemen aramak için <strong>Kontrol et</strong> seçeneğine bas. Sürüm bildirimleri bir alt satırda.</p>
+        </article>
+        <article>
+          <h3>Listelerini diğer cihazına getir</h3>
+          <p>Hesap isteğe bağlı. Listelerinin olduğu cihazda <strong>Ayarlar → Tümü → FreeIPTV hesabı</strong> bölümünden hesap oluştur. E-postanı doğrula ve giriş yap. <strong>Eşitlendi</strong> yazısını görünce ikinci cihazda aynı hesapla giriş yap.</p>
+          <p>Listeler ve kayıtlı IPTV giriş bilgileri şifrelenerek eşitlenir. Önce yedek al. Mevcut bir hesapta buluttaki kopya açılır. Ayrı bir hesap parolası kullan ve güvenli bir yerde sakla.</p>
+        </article>
+        <article>
+          <h3>Yeni sürüm ve özellik duyuruları</h3>
+          <p><strong>Ayarlar → Sistem → Sürüm bildirimleri</strong> seçeneğini aç. Uygulama GitHub’daki genel duyuruları ve cihazına özel haberleri belirli aralıklarla kontrol eder. Android izin isterse bildirimlere izin ver.</p>
+        </article>
+        <article>
+          <h3>Duyuruyu tek tuşla kapat</h3>
+          <p>TV’de kumandadaki <strong>OK</strong> tuşuna bas. Telefon ve tablette <strong>Tamam</strong> düğmesine dokun. Duyuruları kapatsan da güncellemeleri elle kontrol edebilirsin.</p>
+        </article>
+        <article>
+          <h3>Ayarlar artık daha kolay</h3>
+          <p><strong>Oynatma</strong>, <strong>Altyazı</strong> ve <strong>Sistem</strong> kısayollarıyla aradığın ayara git. Açma ve kapama anahtarlarını kumandada <strong>OK</strong> ile değiştirebilirsin.</p>
+        </article>
+        <article>
+          <h3>Görüntü ve oynatma</h3>
+          <p>Görüntü oranını, video çözücüyü ve altyazı görünümünü listeden seç. Kanal listesi açılırken tekrarlanan işlemler azaltıldı.</p>
+        </article>
+        <article>
+          <h3>Ses ve altyazı dilleri</h3>
+          <p><strong>Ses</strong> ve <strong>CC Altyazı</strong> düğmelerinde yayınla gelen seçeneklerin sayısını görebilirsin. Listeyi aşağı kaydırıp dilini seç. Seçili dilin yanında ✓ görünür.</p>
+        </article>
+        <article>
+          <h3>Film ve dizi ayrıntıları</h3>
+          <p>Android TV’de afişin üzerindeyken <strong>OK</strong> tuşunu basılı tut. Ayrıntıları görebilir ve varsa farklı bir bölüm seçebilirsin.</p>
+        </article>
+        <article>
+          <h3>Android TV’de yeni menü</h3>
+          <p>Açık bölümün altında mavi çizgi var. Kumandayla üzerine geldiğin simge sarı renkte, kanal ve afişler sarı çerçeveyle görünür. Arama için üst menüden <strong>Ara</strong>’yı seç.</p>
+        </article>
+        <article>
+          <h3>Tek tuşla tam ekran</h3>
+          <p>Kanala, filme veya diziye gel ve bir kez <strong>OK</strong>’ye bas. <strong>Geri</strong> ile listede izlediğin içeriğe dön. Yarım kalan içerikte kaldığın yerden devam edebilirsin.</p>
+        </article>
+        <article>
+          <h3>Film ve dizi afişleri</h3>
+          <p>Telefon ve tablette afişler artık kare. Başlıklar daha büyük ve iki satıra kadar gösteriliyor. Telefonda sütun sayısı ekran genişliğine göre değişiyor.</p>
+        </article>
+        <article>
+          <h3>Kumandayla kanal değiştirme</h3>
+          <p>Tam ekranda <strong>OK</strong> tuşuna basınca liste izlediğin kanaldan açılır. Yukarı ve aşağı tuşlarıyla başka bir kanal seçebilirsin.</p>
+        </article>
+        <article>
+          <h3>Sporda ülke filtresi</h3>
+          <p>Canlı TV’deki Spor bölümünde yalnızca seçtiğin ülke ve kategorilere ait kanallar görünür.</p>
+        </article>
+        <article>
+          <h3>Profil adı ve PIN</h3>
+          <p>Profil seçiminde yalnızca isimler görünür. Adı değiştirmek için <strong>Ayarlar → Profil adını değiştir → Düzenle</strong> yolunu izle. Kilitli profillerde PIN istenir.</p>
+        </article>
+        <article>
+          <h3>Yedekleme ve geri yükleme</h3>
+          <p>Yedeğe istersen parola koyabilirsin. Önceki sürümlerde oluşturduğun şifreli yedekleri de geri yükleyebilirsin.</p>
+        </article>
+        <article>
+          <h3>Güncelleme bildirimi</h3>
+          <p>Uygulama çalışırken altı saatte bir GitHub’ı kontrol eder. <strong>Ayarlar → Sistem</strong> bölümünden kotasız bağlantıda <strong>Otomatik indir</strong> seçeneğini açabilir veya <strong>Kontrol et</strong> ile elle bakabilirsin. Kurulumu Android’de sen onaylarsın.</p>
+        </article>
+      </div>
+    </section>
+    <footer><a href="https://github.com/Erdinckarabatak/freeiptv-players-/releases/latest">GitHub’da son sürümü görüntüle ↗</a></footer>
+  </main>
+  <script>
+    // Keep the two download buttons on the same stable release.
+    async function refreshDownloads() {
+      const repository = 'Erdinckarabatak/freeiptv-players-';
+      const response = await fetch('https://api.github.com/repos/' + repository + '/releases/latest', {
+        credentials: 'omit', referrerPolicy: 'no-referrer'
+      });
+      if (!response.ok) return;
+      const release = await response.json();
+      const tag = release.tag_name;
+      if (release.draft || release.prerelease || !/^v[0-9]+$/.test(tag) || Number(tag.slice(1)) <= 85) return;
+      const base = 'https://github.com/' + repository + '/releases/download/' + tag + '/';
+      const download = label => release.assets.find(asset =>
+        asset.name === 'FreeIPTV-' + label + '-' + tag + '.apk' &&
+        asset.browser_download_url === base + asset.name &&
+        asset.state === 'uploaded' && asset.size > 0
+      );
+      const phone = download('Telefon');
+      const tv = download('TV');
+      if (!phone || !tv) return;
+      document.getElementById('phone').href = phone.browser_download_url;
+      document.getElementById('tv').href = tv.browser_download_url;
+      document.getElementById('version').textContent = tag + '.0';
+    }
+    if (window.fetch) refreshDownloads().catch(() => {
+      // The links in the HTML also work without access to the GitHub API.
+    });
+  </script>
+</body>
+</html>
