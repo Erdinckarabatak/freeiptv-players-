@@ -622,8 +622,7 @@ function renderWorkspace() {
         <input id="impFile" type="file" accept=".json" style="display:none" onchange="importBackup(this)"/>
       </div>
       <button class="glass-btn gold" onclick="refreshActivePlaylist()">🔄 Kanalları Güncelle (IPTV)</button>
-      <button class="glass-btn gold" onclick="checkGithubUpdate()">🔄 Uygulama Güncellemesini Kontrol Et</button>
-      <div id="updStatus" style="font-size:12px;color:var(--muted)"></div>
+      <button class="glass-btn gold" onclick="location.href='./indir/'">Android güncelleme bilgileri</button>
       <button class="glass-btn" onclick="openProfileScreen()">👤 Profil Değiştir</button>
       <button class="glass-btn" onclick="if(confirm('Bu profilin listesi temizlensin mi?')){state.channels=[];state.favs=new Set();saveProfileData();setTab('add');}">🗑 Bu Profilin Listesini Temizle</button>
       <div style="margin-top:6px;padding:10px 12px;border-radius:10px;background:rgba(11,13,20,.65);border:1px solid var(--line);font-size:11px;color:var(--faint);line-height:1.45">
@@ -1397,27 +1396,6 @@ async function loadXtream(base, user, pass) {
     state.syncMsg = `✓ ${(streams||[]).length} Canlı · ${(vods||[]).length} Film · ${(series||[]).length} Dizi yüklendi`;
     saveProfileData(); setTab('live');
   } catch (e) { state.syncMsg = 'Hata: ' + e.message; renderWorkspace(); }
-}
-
-const APP_VERSION_NUM = 20;
-const GITHUB_RELEASE_API = 'https://api.github.com/repos/Erdinckarabatak/freeiptv-players-/releases/latest';
-
-async function checkGithubUpdate() {
-  const st = document.getElementById('updStatus');
-  if (st) st.textContent = 'GitHub güncellemeleri kontrol ediliyor...';
-  try {
-    const r = await (await fetch(GITHUB_RELEASE_API, { headers: { Accept: 'application/vnd.github+json' } })).json();
-    const tag = r.tag_name || r.name || '';
-    const num = Number((tag.match(/\d+/) || [0])[0]);
-    const dmg = (r.assets || []).find(a => (a.name || '').endsWith('.dmg'))?.browser_download_url || r.html_url;
-    if (num > APP_VERSION_NUM && dmg) {
-      if (st) st.innerHTML = `<span style="color:var(--gold);font-weight:700">✨ Yeni sürüm hazır (${tag})!</span> <button class="glass-btn gold" style="margin-left:8px" onclick="window.open('${dmg}','_blank')">İndir</button>`;
-    } else {
-      if (st) st.textContent = '✓ Uygulamanız güncel (v' + APP_VERSION_NUM + ').';
-    }
-  } catch {
-    if (st) st.textContent = 'Henüz GitHub sürümü yayınlanmamış veya bağlantı yok.';
-  }
 }
 
 function guest4(){
